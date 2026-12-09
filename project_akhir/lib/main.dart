@@ -2,9 +2,13 @@ import 'package:bank_sampah_nasabah/config/app_colors.dart';
 import 'package:bank_sampah_nasabah/config/app_strings.dart';
 import 'package:bank_sampah_nasabah/config/app_text_styles.dart';
 import 'package:bank_sampah_nasabah/config/app_theme.dart';
+import 'package:bank_sampah_nasabah/utils/format.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting(localeId);
   runApp(const BankSampahApp());
 }
 
