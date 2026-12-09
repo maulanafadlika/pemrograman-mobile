@@ -1,0 +1,102 @@
+import 'package:flutter/material.dart';
+
+/// Warna aplikasi: palet Tailwind dari tampilan nasabah web (PRD 5.1).
+abstract final class AppColors {
+  // Hijau utama
+  static const Color primary = Color(0xFF15803D); // green-700
+  static const Color primaryDark = Color(0xFF14532D); // green-900
+  static const Color primary50 = Color(0xFFF0FDF4); // green-50
+  static const Color ikonBg = Color(0xFFDCFCE7); // green-100
+  static const Color whatsapp = Color(0xFF22C55E); // green-500
+  static const Color onPrimary = Color(0xFFFFFFFF);
+
+  // Netral
+  static const Color background = Color(0xFFF9FAFB); // gray-50
+  static const Color surface = Color(0xFFFFFFFF);
+  static const Color text = Color(0xFF111827); // gray-900
+  static const Color textSecondary = Color(0xFF6B7280); // gray-500
+  static const Color border = Color(0xFFE5E7EB); // gray-200
+  static const Color shadow = Color(0x1A000000); // hitam 10%
+
+  // Jumlah masuk/keluar dan galat
+  static const Color masuk = Color(0xFF16A34A); // green-600
+  static const Color keluar = Color(0xFFDC2626); // red-600
+
+  // Alert peringatan (yellow-100 / yellow-800)
+  static const Color peringatanBg = Color(0xFFFEF9C3);
+  static const Color peringatanText = Color(0xFF854D0E);
+
+  // Info box (green-50 / green-800)
+  static const Color infoBg = Color(0xFFF0FDF4);
+  static const Color infoText = Color(0xFF166534);
+
+  /// Gradien kartu saldo dan splash.
+  static const LinearGradient saldoGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [primaryDark, primary],
+  );
+}
+
+/// Warna badge berbentuk pill: latar warna-100, teks warna-800,
+/// border warna-200 (PRD 5.2).
+@immutable
+class BadgeColors {
+  const BadgeColors({
+    required this.background,
+    required this.text,
+    required this.border,
+  });
+
+  final Color background;
+  final Color text;
+  final Color border;
+
+  static const BadgeColors green = BadgeColors(
+    background: Color(0xFFDCFCE7),
+    text: Color(0xFF166534),
+    border: Color(0xFFBBF7D0),
+  );
+
+  static const BadgeColors purple = BadgeColors(
+    background: Color(0xFFF3E8FF),
+    text: Color(0xFF6B21A8),
+    border: Color(0xFFE9D5FF),
+  );
+
+  static const BadgeColors red = BadgeColors(
+    background: Color(0xFFFEE2E2),
+    text: Color(0xFF991B1B),
+    border: Color(0xFFFECACA),
+  );
+
+  static const BadgeColors blue = BadgeColors(
+    background: Color(0xFFDBEAFE),
+    text: Color(0xFF1E40AF),
+    border: Color(0xFFBFDBFE),
+  );
+
+  static const BadgeColors indigo = BadgeColors(
+    background: Color(0xFFE0E7FF),
+    text: Color(0xFF3730A3),
+    border: Color(0xFFC7D2FE),
+  );
+
+  static const BadgeColors yellow = BadgeColors(
+    background: Color(0xFFFEF9C3),
+    text: Color(0xFF854D0E),
+    border: Color(0xFFFEF08A),
+  );
+
+  static const BadgeColors orange = BadgeColors(
+    background: Color(0xFFFFEDD5),
+    text: Color(0xFF9A3412),
+    border: Color(0xFFFED7AA),
+  );
+
+  static const BadgeColors gray = BadgeColors(
+    background: Color(0xFFF3F4F6),
+    text: Color(0xFF1F2937),
+    border: Color(0xFFE5E7EB),
+  );
+}

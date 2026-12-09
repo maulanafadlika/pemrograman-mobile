@@ -1,3 +1,7 @@
+import 'package:bank_sampah_nasabah/config/app_colors.dart';
+import 'package:bank_sampah_nasabah/config/app_strings.dart';
+import 'package:bank_sampah_nasabah/config/app_text_styles.dart';
+import 'package:bank_sampah_nasabah/config/app_theme.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -10,12 +14,9 @@ class BankSampahApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Bank Sampah Nasabah',
+      title: AppStrings.appName,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
-        useMaterial3: true,
-      ),
+      theme: AppTheme.light,
       home: const _PlaceholderHome(),
     );
   }
@@ -26,9 +27,12 @@ class _PlaceholderHome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: Center(
-        child: Text('Bank Sampah Nasabah'),
+        child: Text(
+          AppStrings.appName,
+          style: AppTextStyles.judulHalaman.copyWith(color: AppColors.primary),
+        ),
       ),
     );
   }
