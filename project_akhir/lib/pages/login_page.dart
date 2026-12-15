@@ -8,6 +8,7 @@ import 'package:bank_sampah_nasabah/state/auth_state.dart';
 import 'package:bank_sampah_nasabah/widgets/labeled_text_field.dart';
 import 'package:bank_sampah_nasabah/widgets/loading_button.dart';
 import 'package:bank_sampah_nasabah/widgets/logo_bank_sampah.dart';
+import 'package:bank_sampah_nasabah/widgets/tombol_whatsapp.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -167,6 +168,8 @@ class _Judul extends StatelessWidget {
   }
 }
 
+/// "Lupa password? Hubungi admin bank sampah" — tautan membuka WhatsApp
+/// admin (tidak ada fitur lupa password di aplikasi).
 class _LupaPassword extends StatelessWidget {
   const _LupaPassword();
 
@@ -177,9 +180,20 @@ class _LupaPassword extends StatelessWidget {
         style: AppTextStyles.teksKecil,
         children: [
           const TextSpan(text: '${AppStrings.loginLupaPassword} '),
-          TextSpan(
-            text: AppStrings.loginHubungiAdmin,
-            style: AppTextStyles.teksKecilTonjol,
+          WidgetSpan(
+            alignment: PlaceholderAlignment.baseline,
+            baseline: TextBaseline.alphabetic,
+            child: Semantics(
+              link: true,
+              child: GestureDetector(
+                onTap: () => TombolWhatsApp.hubungiAdmin(context),
+                behavior: HitTestBehavior.opaque,
+                child: Text(
+                  AppStrings.loginHubungiAdmin,
+                  style: AppTextStyles.teksKecilTonjol,
+                ),
+              ),
+            ),
           ),
         ],
       ),

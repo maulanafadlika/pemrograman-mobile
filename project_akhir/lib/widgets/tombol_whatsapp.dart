@@ -11,7 +11,9 @@ class TombolWhatsApp extends StatelessWidget {
 
   static const String asset = 'assets/images/tombol_whatsapp.png';
 
-  Future<void> _hubungiAdmin(BuildContext context) async {
+  /// Membuka chat WhatsApp admin; bila gagal, pesan tampil di SnackBar.
+  /// Dipakai juga oleh tautan "Hubungi admin bank sampah" di Login.
+  static Future<void> hubungiAdmin(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
     const nomor = AppConfig.nomorWhatsAppAdmin;
     final pesanGalat = nomor.isEmpty
@@ -38,7 +40,7 @@ class TombolWhatsApp extends StatelessWidget {
           shape: const CircleBorder(),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
-            onTap: () => _hubungiAdmin(context),
+            onTap: () => hubungiAdmin(context),
             child: Image.asset(asset, fit: BoxFit.contain),
           ),
         ),

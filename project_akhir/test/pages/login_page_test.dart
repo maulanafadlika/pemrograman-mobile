@@ -1,3 +1,4 @@
+import 'package:bank_sampah_nasabah/config/app_config.dart';
 import 'package:bank_sampah_nasabah/config/app_routes.dart';
 import 'package:bank_sampah_nasabah/config/app_strings.dart';
 import 'package:bank_sampah_nasabah/config/app_theme.dart';
@@ -5,6 +6,7 @@ import 'package:bank_sampah_nasabah/data/dummy_auth_repository.dart';
 import 'package:bank_sampah_nasabah/pages/login_page.dart';
 import 'package:bank_sampah_nasabah/state/auth_state.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -115,5 +117,46 @@ void main() {
     await tester.tap(find.byTooltip(AppStrings.sembunyikanPassword));
     await tester.pump();
     expect(_passwordTersembunyi(tester), isTrue);
+  });
+
+  testWidgets('"Hubungi admin bank sampah" membuka WhatsApp admin',
+      (tester) async {
+    const saluran = MethodChannel('plugins.flutter.io/url_launcher');
+    final dibuka = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      saluran,
+      (panggilan) async {
+        dibuka.add((panggilan.arguments as Map)['url']);
+        return true;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(saluran, null),
+    );
+    await _bukaLogin(tester);
+
+    await tester.tap(find.text(AppStrings.loginHubungiAdmin));
+    await tester.pump();
+
+    expect(dibuka, ['https://wa.me/${AppConfig.nomorWhatsAppAdmin}']);
+  });
+
+  testWidgets('WhatsApp tidak bisa dibuka → pesan galat', (tester) async {
+    const saluran = MethodChannel('plugins.flutter.io/url_launcher');
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      saluran,
+      (_) async => false,
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(saluran, null),
+    );
+    await _bukaLogin(tester);
+
+    await tester.tap(find.text(AppStrings.loginHubungiAdmin));
+    await tester.pump();
+
+    expect(find.text(AppStrings.galatWhatsAppGagal), findsOneWidget);
   });
 }
