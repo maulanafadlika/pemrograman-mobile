@@ -19,6 +19,11 @@ abstract final class AppColors {
   static const Color textPlaceholder = Color(0xFF9CA3AF); // gray-400
   static const Color border = Color(0xFFE5E7EB); // gray-200
   static const Color shadow = Color(0x1A000000); // hitam 10%
+  static const Color scrim = Color(0x80121726); // overlay drawer 50%
+
+  // Bayangan tombol WhatsApp (Figma 17:1101)
+  static const Color shadowDekat = Color(0x1F000000);
+  static const Color shadowJauh = Color(0x2E000000);
 
   // Jumlah masuk/keluar dan galat
   static const Color masuk = Color(0xFF16A34A); // green-600
@@ -31,6 +36,12 @@ abstract final class AppColors {
   // Info box (green-50 / green-800)
   static const Color infoBg = Color(0xFFF0FDF4);
   static const Color infoText = Color(0xFF166534);
+
+  /// Bayangan tombol WhatsApp: 0 2 2 dan 0 6 7 (Figma 17:1101).
+  static const List<BoxShadow> shadowTombolWhatsApp = [
+    BoxShadow(color: shadowDekat, offset: Offset(0, 2), blurRadius: 2),
+    BoxShadow(color: shadowJauh, offset: Offset(0, 6), blurRadius: 7),
+  ];
 
   /// Gradien kartu saldo dan splash.
   static const LinearGradient saldoGradient = LinearGradient(

@@ -5,6 +5,8 @@ import 'package:bank_sampah_nasabah/data/auth_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_auth_repository.dart';
 import 'package:bank_sampah_nasabah/pages/home_page.dart';
 import 'package:bank_sampah_nasabah/pages/login_page.dart';
+import 'package:bank_sampah_nasabah/pages/profil_page.dart';
+import 'package:bank_sampah_nasabah/pages/sementara_page.dart';
 import 'package:bank_sampah_nasabah/pages/splash_page.dart';
 import 'package:bank_sampah_nasabah/state/auth_state.dart';
 import 'package:bank_sampah_nasabah/utils/format.dart';
@@ -37,6 +39,16 @@ class BankSampahApp extends StatelessWidget {
           AppRoutes.splash: (_) => const SplashPage(),
           AppRoutes.login: (_) => const LoginPage(),
           AppRoutes.home: (_) => const HomePage(),
+          // SEMENTARA: diganti layar aslinya di langkah masing-masing.
+          AppRoutes.konversi: (_) =>
+              const SementaraPage(judul: AppStrings.menuKonversi),
+          AppRoutes.transaksi: (_) =>
+              const SementaraPage(judul: AppStrings.menuTransaksi),
+          AppRoutes.pencairan: (_) =>
+              const SementaraPage(judul: AppStrings.menuPencairan),
+          AppRoutes.jadwal: (_) =>
+              const SementaraPage(judul: AppStrings.menuJadwal),
+          AppRoutes.profil: (_) => const ProfilPage(),
         },
       ),
     );

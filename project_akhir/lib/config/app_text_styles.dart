@@ -59,6 +59,28 @@ abstract final class AppTextStyles {
   static final TextStyle logoBesar =
       _inter(24, FontWeight.w700, AppColors.primary);
 
+  /// Judul app bar tipe Kembali: 18, w600.
+  static final TextStyle judulAppBar = _inter(18, FontWeight.w600);
+
+  /// Nama bank sampah di header drawer: 13, w700, hijau.
+  static final TextStyle judulDrawer =
+      _inter(13, FontWeight.w700, AppColors.primary);
+
+  /// Item menu drawer: 14, w500; aktif 14, w600, hijau.
+  static final TextStyle menu = _inter(14, FontWeight.w500);
+  static final TextStyle menuAktif =
+      _inter(14, FontWeight.w600, AppColors.primary);
+
+  /// Teks kartu footer drawer: 13, w600, hijau tua.
+  static final TextStyle footerDrawer =
+      _inter(13, FontWeight.w600, AppColors.infoText);
+
+  /// Label tab bottom nav: 12, w500, abu-abu; aktif 12, w600, hijau.
+  static final TextStyle labelNav =
+      _inter(12, FontWeight.w500, AppColors.textSecondary);
+  static final TextStyle labelNavAktif =
+      _inter(12, FontWeight.w600, AppColors.primary);
+
   /// Teks tombol: 15, w600. Warna mengikuti tema tombol.
   static final TextStyle tombol = GoogleFonts.inter(
     fontSize: 15,

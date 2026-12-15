@@ -50,6 +50,22 @@ abstract final class AppTheme {
           ),
         ),
       ),
+      drawerTheme: const DrawerThemeData(
+        backgroundColor: AppColors.surface,
+        surfaceTintColor: Colors.transparent,
+        scrimColor: AppColors.scrim,
+        width: AppSpacing.drawerWidth,
+        shape: RoundedRectangleBorder(),
+      ),
+      dialogTheme: const DialogThemeData(
+        backgroundColor: AppColors.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(AppSpacing.radiusCard),
+          ),
+        ),
+      ),
       dividerTheme: const DividerThemeData(
         color: AppColors.border,
         thickness: AppSpacing.borderWidth,

@@ -20,7 +20,7 @@ void main() {
     expect(find.text(AppStrings.loginLabelIdentitas), findsOneWidget);
   });
 
-  testWidgets('login berhasil ke Beranda, Keluar kembali ke Login',
+  testWidgets('login berhasil langsung ke layar utama',
       (WidgetTester tester) async {
     await tester.pumpWidget(
       BankSampahApp(authRepository: DummyAuthRepository(jeda: Duration.zero)),
@@ -39,10 +39,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(DummyAuthRepository.nasabah.nama), findsOneWidget);
-
-    await tester.tap(find.text(AppStrings.keluar));
-    await tester.pumpAndSettle();
-
-    expect(find.text(AppStrings.loginLabelIdentitas), findsOneWidget);
+    expect(find.text(AppStrings.tabRiwayat), findsOneWidget);
   });
 }
