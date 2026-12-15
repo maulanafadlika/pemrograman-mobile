@@ -117,6 +117,8 @@ abstract final class AppStrings {
   static const String pengangkutanSampah = 'Pengangkutan Sampah';
   static const String konversiEmas = 'Konversi Emas';
   static const String jadwalBelumTersedia = 'Jadwal belum tersedia';
+  static const String jadwalKonversiBelumTersedia =
+      'Jadwal konversi belum tersedia';
 
   // Jenis riwayat saldo dan status jadwal (badge, CLAUDE.md)
   static const String jenisPenimbangan = 'Penimbangan';

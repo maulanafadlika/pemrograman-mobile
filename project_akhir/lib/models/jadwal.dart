@@ -21,31 +21,11 @@ enum StatusJadwal {
       );
 }
 
-/// Jenis jadwal umum (FR-06). Kode = nilai `jenis` dari API.
-enum JenisJadwal {
-  angkut('angkut'),
-  konversi('konversi'),
-  lainnya('');
-
-  const JenisJadwal(this.kode);
-
-  final String kode;
-
-  /// Tanpa `jenis` (mis. /dashboard `jadwal_angkut`) dianggap angkut.
-  static JenisJadwal dariKode(Object? kode) => kode == null
-      ? angkut
-      : values.firstWhere(
-          (jenis) => jenis.kode.isNotEmpty && jenis.kode == kode,
-          orElse: () => lainnya,
-        );
-}
-
-/// Jadwal pengangkutan sampah atau konversi emas
-/// (/jadwal dan /dashboard `jadwal_angkut`).
+/// Satu jadwal pengangkutan sampah atau konversi emas
+/// (/jadwal dan /dashboard `jadwal_angkut`). Tanggal tanpa jam.
 @immutable
 class Jadwal {
   const Jadwal({
-    this.jenis = JenisJadwal.angkut,
     required this.tanggal,
     required this.hari,
     required this.status,
@@ -54,7 +34,6 @@ class Jadwal {
 
   factory Jadwal.fromJson(Map<String, dynamic> json) {
     return Jadwal(
-      jenis: JenisJadwal.dariKode(json['jenis']),
       tanggal: parseTanggalApi(teksOpsionalDari(json['tanggal'])),
       hari: teksDari(json['hari']),
       status: StatusJadwal.dariKode(json['status']),
@@ -62,7 +41,6 @@ class Jadwal {
     );
   }
 
-  final JenisJadwal jenis;
   final DateTime? tanggal;
 
   /// Nama hari dari API, mis. "Kamis".
@@ -71,24 +49,25 @@ class Jadwal {
   final String? catatan;
 }
 
-/// Respons GET /jadwal: satu daftar, dikelompokkan per jenis di aplikasi.
+/// Respons GET /jadwal: satu slot per jenis, seperti halaman jadwal web
+/// (bukan daftar). Null = jadwal belum tersedia.
 @immutable
 class JadwalUmum {
   const JadwalUmum({required this.angkut, required this.konversi});
 
   factory JadwalUmum.fromJson(Map<String, dynamic> json) {
-    final semua = daftarDari(json['data'], Jadwal.fromJson);
-    List<Jadwal> dengan(JenisJadwal jenis) =>
-        List.unmodifiable(semua.where((j) => j.jenis == jenis));
+    final data = objekDari(json['data']);
+    Jadwal? slot(Object? nilai) =>
+        nilai is Map<String, dynamic> ? Jadwal.fromJson(nilai) : null;
     return JadwalUmum(
-      angkut: dengan(JenisJadwal.angkut),
-      konversi: dengan(JenisJadwal.konversi),
+      angkut: slot(data['angkut']),
+      konversi: slot(data['konversi']),
     );
   }
 
-  /// Seksi "Pengangkutan Sampah".
-  final List<Jadwal> angkut;
+  /// Jadwal angkut aktif terbaru (seksi "Pengangkutan Sampah").
+  final Jadwal? angkut;
 
-  /// Seksi "Konversi Emas".
-  final List<Jadwal> konversi;
+  /// Jadwal konversi emas terbaru (seksi "Konversi Emas").
+  final Jadwal? konversi;
 }

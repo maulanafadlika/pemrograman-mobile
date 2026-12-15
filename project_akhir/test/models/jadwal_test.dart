@@ -3,36 +3,31 @@ import 'package:bank_sampah_nasabah/models/jadwal.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('JadwalUmum.fromJson mengelompokkan per jenis', () {
+  test('JadwalUmum.fromJson membaca slot angkut dan konversi', () {
     final jadwal = JadwalUmum.fromJson(DummyJadwalRepository.contohJson);
 
-    expect(jadwal.angkut, hasLength(3));
-    expect(jadwal.konversi, hasLength(1));
-    final pertama = jadwal.angkut.first;
-    expect(pertama.jenis, JenisJadwal.angkut);
-    expect(pertama.status, StatusJadwal.hariIni);
-    expect(pertama.hari, 'Senin');
-    expect(pertama.tanggal, DateTime.utc(2026, 11, 9));
-    expect(pertama.catatan, 'Petugas datang pukul 08.00–10.00');
-    expect(jadwal.angkut[2].catatan, isNull);
-    expect(jadwal.konversi.single.jenis, JenisJadwal.konversi);
+    final angkut = jadwal.angkut!;
+    expect(angkut.tanggal, DateTime.utc(2026, 11, 12));
+    expect(angkut.hari, 'Kamis');
+    expect(angkut.status, StatusJadwal.akanDatang);
+    expect(angkut.catatan, 'Siapkan sampah terpilah sebelum pukul 08.00');
+    expect(jadwal.konversi!.tanggal, DateTime.utc(2026, 11, 21));
   });
 
-  test('jenis: tanpa jenis = angkut, tak dikenal = lainnya (tidak tampil)', () {
-    expect(JenisJadwal.dariKode(null), JenisJadwal.angkut);
-    expect(JenisJadwal.dariKode('rapat'), JenisJadwal.lainnya);
+  test('slot null / bukan objek → jadwal belum tersedia', () {
     final jadwal = JadwalUmum.fromJson(const {
-      'data': [
-        {'jenis': 'rapat', 'status': 'akan_datang'},
-      ],
+      'data': {
+        'angkut': null,
+        'konversi': 'x',
+      },
     });
-    expect(jadwal.angkut, isEmpty);
-    expect(jadwal.konversi, isEmpty);
+    expect(jadwal.angkut, isNull);
+    expect(jadwal.konversi, isNull);
   });
 
-  test('data bukan daftar → dua seksi kosong', () {
-    final jadwal = JadwalUmum.fromJson(const {'data': 'x'});
-    expect(jadwal.angkut, isEmpty);
-    expect(jadwal.konversi, isEmpty);
+  test('data hilang → dua slot kosong', () {
+    final jadwal = JadwalUmum.fromJson(const {});
+    expect(jadwal.angkut, isNull);
+    expect(jadwal.konversi, isNull);
   });
 }

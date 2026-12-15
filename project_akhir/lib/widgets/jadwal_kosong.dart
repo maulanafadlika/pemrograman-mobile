@@ -1,13 +1,14 @@
 import 'package:bank_sampah_nasabah/config/app_colors.dart';
 import 'package:bank_sampah_nasabah/config/app_spacing.dart';
-import 'package:bank_sampah_nasabah/config/app_strings.dart';
 import 'package:bank_sampah_nasabah/config/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 /// Kondisi kosong satu seksi jadwal (Figma 11:1033): kartu berbingkai
-/// putus-putus dengan ikon kalender dan "Jadwal belum tersedia".
+/// putus-putus dengan ikon kalender dan [pesan].
 class JadwalKosong extends StatelessWidget {
-  const JadwalKosong({super.key});
+  const JadwalKosong({super.key, required this.pesan});
+
+  final String pesan;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +30,7 @@ class JadwalKosong extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.labelGap),
             Text(
-              AppStrings.jadwalBelumTersedia,
+              pesan,
               style: AppTextStyles.judulKosong,
               textAlign: TextAlign.center,
             ),

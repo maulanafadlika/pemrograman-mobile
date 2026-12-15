@@ -13,8 +13,8 @@ import 'package:bank_sampah_nasabah/widgets/tombol_whatsapp.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-/// Jadwal (S-07): jadwal umum Pengangkutan Sampah dan Konversi Emas,
-/// read-only; hanya pull-to-refresh.
+/// Jadwal (S-07): satu jadwal Pengangkutan Sampah dan satu jadwal
+/// Konversi Emas, seperti web; read-only, hanya pull-to-refresh.
 class JadwalPage extends StatelessWidget {
   const JadwalPage({super.key});
 
@@ -60,8 +60,10 @@ class _IsiJadwal extends StatelessWidget {
                 onCobaLagi: context.read<JadwalState>().muat,
               )
       else ...[
-        ..._seksi(AppStrings.pengangkutanSampah, data.angkut),
-        ..._seksi(AppStrings.konversiEmas, data.konversi),
+        const SectionHeader(judul: AppStrings.pengangkutanSampah),
+        _slot(data.angkut, AppStrings.jadwalBelumTersedia),
+        const SectionHeader(judul: AppStrings.konversiEmas),
+        _slot(data.konversi, AppStrings.jadwalKonversiBelumTersedia),
       ],
     ];
     return RefreshIndicator(
@@ -82,10 +84,8 @@ class _IsiJadwal extends StatelessWidget {
     );
   }
 
-  /// Judul seksi lalu kartu jadwal, atau kondisi kosong (FR-06 AC-2).
-  static List<Widget> _seksi(String judul, List<Jadwal> daftar) => [
-        SectionHeader(judul: judul),
-        if (daftar.isEmpty) const JadwalKosong(),
-        for (final jadwal in daftar) KartuJadwal(jadwal: jadwal),
-      ];
+  /// Satu kartu jadwal, atau kondisi kosong seksi (FR-06 AC-2).
+  static Widget _slot(Jadwal? jadwal, String pesanKosong) => jadwal == null
+      ? JadwalKosong(pesan: pesanKosong)
+      : KartuJadwal(jadwal: jadwal);
 }

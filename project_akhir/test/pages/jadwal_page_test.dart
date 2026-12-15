@@ -41,7 +41,7 @@ Future<void> _buka(WidgetTester tester, JadwalRepository repo) async {
 }
 
 void main() {
-  testWidgets('dua seksi dengan kartu jadwal', (tester) async {
+  testWidgets('satu kartu per seksi, seperti web', (tester) async {
     await _buka(
       tester,
       _RepoPalsu([JadwalUmum.fromJson(DummyJadwalRepository.contohJson)]),
@@ -50,35 +50,37 @@ void main() {
     expect(find.text(AppStrings.menuJadwal), findsOneWidget);
     expect(find.text(AppStrings.pengangkutanSampah), findsOneWidget);
     expect(find.text(AppStrings.konversiEmas), findsOneWidget);
-    expect(find.byType(KartuJadwal), findsNWidgets(4));
-    expect(find.text('Senin, 9 November 2026'), findsOneWidget);
+    expect(find.byType(KartuJadwal), findsNWidgets(2));
+    expect(find.text('Kamis, 12 November 2026'), findsOneWidget);
     expect(find.text('Sabtu, 21 November 2026'), findsOneWidget);
-    expect(find.text(AppStrings.jadwalHariIni), findsOneWidget);
     expect(find.byType(JadwalKosong), findsNothing);
   });
 
-  testWidgets('seksi kosong: "Jadwal belum tersedia" (FR-06 AC-2)',
+  testWidgets('slot kosong: teks kosong per seksi (FR-06 AC-2)',
       (tester) async {
     final hanyaAngkut = JadwalUmum.fromJson(const {
-      'data': [
-        {'jenis': 'angkut', 'tanggal': '2026-11-09', 'status': 'hari_ini'},
-      ],
+      'data': {
+        'angkut': {'tanggal': '2026-11-09', 'status': 'hari_ini'},
+        'konversi': null,
+      },
     });
     await _buka(tester, _RepoPalsu([hanyaAngkut]));
 
     expect(find.byType(KartuJadwal), findsOneWidget);
-    expect(find.byType(JadwalKosong), findsOneWidget);
-    expect(find.text(AppStrings.jadwalBelumTersedia), findsOneWidget);
+    expect(find.text(AppStrings.jadwalHariIni), findsOneWidget);
+    expect(find.text(AppStrings.jadwalKonversiBelumTersedia), findsOneWidget);
+    expect(find.text(AppStrings.jadwalBelumTersedia), findsNothing);
   });
 
   testWidgets('galat + Coba lagi', (tester) async {
     const galat = AppException(JenisGalat.jaringan, 'Tidak ada koneksi.');
-    final kosong = JadwalUmum.fromJson(const {'data': []});
+    final kosong = JadwalUmum.fromJson(const {'data': {}});
     await _buka(tester, _RepoPalsu([galat, kosong]));
 
     expect(find.text('Tidak ada koneksi.'), findsOneWidget);
     await tester.tap(find.text(AppStrings.cobaLagi));
     await tester.pumpAndSettle();
-    expect(find.byType(JadwalKosong), findsNWidgets(2));
+    expect(find.text(AppStrings.jadwalBelumTersedia), findsOneWidget);
+    expect(find.text(AppStrings.jadwalKonversiBelumTersedia), findsOneWidget);
   });
 }
