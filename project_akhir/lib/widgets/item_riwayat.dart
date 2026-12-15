@@ -11,13 +11,18 @@ import 'package:flutter/material.dart';
 /// Satu baris riwayat saldo (Figma 9:771): badge jenis, jumlah ±, tanggal,
 /// dan saldo berjalan dari backend.
 class ItemRiwayat extends StatelessWidget {
-  const ItemRiwayat({super.key, required this.mutasi});
+  const ItemRiwayat({super.key, required this.mutasi, this.lengkap = false});
 
   final MutasiSaldo mutasi;
+
+  /// True (Riwayat Saldo): tampilkan deskripsi dan jam. False (Beranda):
+  /// tanggal saja.
+  final bool lengkap;
 
   @override
   Widget build(BuildContext context) {
     final tanggal = mutasi.tanggal;
+    final deskripsi = lengkap ? mutasi.deskripsi : null;
     final (label, warna) = _badge(mutasi.jenis);
     return KartuPutih(
       padding: const EdgeInsets.symmetric(
@@ -41,14 +46,23 @@ class ItemRiwayat extends StatelessWidget {
               ),
             ],
           ),
+          if (deskripsi != null) ...[
+            const SizedBox(height: AppSpacing.labelGap),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(deskripsi, style: AppTextStyles.isiKecil),
+            ),
+          ],
           const SizedBox(height: AppSpacing.labelGap),
           Row(
             children: [
               Expanded(
                 child: Text(
-                  tanggal == null
-                      ? AppStrings.tanpaTanggal
-                      : formatTanggal(tanggal),
+                  switch (tanggal) {
+                    null => AppStrings.tanpaTanggal,
+                    _ when lengkap => formatTanggalJam(tanggal),
+                    _ => formatTanggal(tanggal),
+                  },
                   style: AppTextStyles.teksMini,
                 ),
               ),

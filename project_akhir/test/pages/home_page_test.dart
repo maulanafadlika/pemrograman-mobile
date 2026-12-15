@@ -2,6 +2,7 @@ import 'package:bank_sampah_nasabah/config/app_colors.dart';
 import 'package:bank_sampah_nasabah/config/app_strings.dart';
 import 'package:bank_sampah_nasabah/data/dummy_auth_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_beranda_repository.dart';
+import 'package:bank_sampah_nasabah/data/dummy_riwayat_repository.dart';
 import 'package:bank_sampah_nasabah/main.dart';
 import 'package:bank_sampah_nasabah/widgets/main_bottom_nav.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +14,7 @@ Future<void> _masuk(WidgetTester tester) async {
     BankSampahApp(
       authRepository: DummyAuthRepository(jeda: Duration.zero),
       berandaRepository: DummyBerandaRepository(jeda: Duration.zero),
+      riwayatRepository: DummyRiwayatRepository(jeda: Duration.zero),
     ),
   );
   await tester.pumpAndSettle();
@@ -62,7 +64,7 @@ void main() {
 
     await tester.tap(find.text(AppStrings.tabRiwayat));
     await tester.pumpAndSettle();
-    expect(find.text(AppStrings.sedangDikerjakan), findsOneWidget);
+    expect(find.text(AppStrings.riwayatSaldo), findsOneWidget);
     expect(_tabAktif(tester, AppStrings.tabRiwayat), isTrue);
 
     await tester.binding.handlePopRoute();

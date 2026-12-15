@@ -96,6 +96,13 @@ abstract final class AppTextStyles {
   /// Label kartu fitur dan tanggal jadwal: 14, w600.
   static final TextStyle isiTebal = _inter(14, FontWeight.w600);
 
+  /// Deskripsi item riwayat: 13, w400.
+  static final TextStyle isiKecil = _inter(13, FontWeight.w400);
+
+  /// Jumlah transaksi di samping judul: 13, w500, abu-abu.
+  static final TextStyle jumlahData =
+      _inter(13, FontWeight.w500, AppColors.textSecondary);
+
   /// Badge: 12, w600. Warna dari BadgeColors.
   static final TextStyle badge = _inter(12, FontWeight.w600);
 

@@ -116,16 +116,13 @@ class _KartuSaldoNasabah extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tersembunyi =
-        context.select<BerandaState, bool>((s) => s.saldoTersembunyi);
     return KartuPutih(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           KartuSaldo(
             saldo: data.saldo,
-            tersembunyi: tersembunyi,
-            onAlihkan: context.read<BerandaState>().alihkanSaldo,
+            tampilKeterangan: true,
             onLihatRiwayat: onLihatRiwayat,
           ),
           Padding(

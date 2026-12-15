@@ -2,6 +2,7 @@ import 'package:bank_sampah_nasabah/config/app_routes.dart';
 import 'package:bank_sampah_nasabah/config/app_strings.dart';
 import 'package:bank_sampah_nasabah/data/beranda_repository.dart';
 import 'package:bank_sampah_nasabah/pages/beranda_tab.dart';
+import 'package:bank_sampah_nasabah/pages/riwayat_tab.dart';
 import 'package:bank_sampah_nasabah/pages/sementara_page.dart';
 import 'package:bank_sampah_nasabah/state/beranda_state.dart';
 import 'package:bank_sampah_nasabah/widgets/app_drawer.dart';
@@ -25,7 +26,14 @@ class _HomePageState extends State<HomePage> {
 
   int _tab = _tabBeranda;
 
-  void _pilihTab(int indeks) => setState(() => _tab = indeks);
+  /// Tab dibangun (dan datanya dimuat) baru saat pertama kali dibuka, lalu
+  /// dipertahankan agar posisi gulir dan data tidak hilang.
+  final Set<int> _sudahDibuka = {_tabBeranda};
+
+  void _pilihTab(int indeks) => setState(() {
+        _tab = indeks;
+        _sudahDibuka.add(indeks);
+      });
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +64,10 @@ class _HomePageState extends State<HomePage> {
           index: _tab,
           children: [
             BerandaTab(onLihatRiwayat: () => _pilihTab(_tabRiwayat)),
-            const KontenSementara(judul: AppStrings.tabRiwayat),
+            if (_sudahDibuka.contains(_tabRiwayat))
+              const RiwayatTab()
+            else
+              const SizedBox.shrink(),
             const KontenSementara(judul: AppStrings.tabKartu),
           ],
         ),

@@ -36,14 +36,4 @@ void main() {
 
     expect(repo.dipanggil, 1);
   });
-
-  test('alihkanSaldo membalik pilihan sembunyikan saldo', () {
-    final state = BerandaState(BerandaRepositoryPalsu([contoh]));
-
-    expect(state.saldoTersembunyi, isFalse);
-    state.alihkanSaldo();
-    expect(state.saldoTersembunyi, isTrue);
-    state.alihkanSaldo();
-    expect(state.saldoTersembunyi, isFalse);
-  });
 }

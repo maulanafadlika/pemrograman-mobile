@@ -27,6 +27,8 @@ abstract final class AppSpacing {
   static const double loadingKecil = 20;
   static const double loadingSplash = 28;
   static const double loadingStroke = 2.5;
+  static const double loadingMini = 16;
+  static const double loadingMiniStroke = 2;
   static const double logoKecil = 34;
   static const double logoDrawer = 42;
   static const double logoBesar = 54;

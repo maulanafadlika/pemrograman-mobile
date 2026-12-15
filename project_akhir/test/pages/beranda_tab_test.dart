@@ -2,6 +2,7 @@ import 'package:bank_sampah_nasabah/config/app_strings.dart';
 import 'package:bank_sampah_nasabah/data/beranda_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_auth_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_beranda_repository.dart';
+import 'package:bank_sampah_nasabah/data/dummy_riwayat_repository.dart';
 import 'package:bank_sampah_nasabah/main.dart';
 import 'package:bank_sampah_nasabah/models/dashboard.dart';
 import 'package:bank_sampah_nasabah/widgets/item_riwayat.dart';
@@ -25,6 +26,7 @@ Future<void> _bukaBeranda(WidgetTester tester, BerandaRepository repo) async {
     BankSampahApp(
       authRepository: DummyAuthRepository(jeda: Duration.zero),
       berandaRepository: repo,
+      riwayatRepository: DummyRiwayatRepository(jeda: Duration.zero),
     ),
   );
   await tester.pumpAndSettle();
@@ -96,7 +98,7 @@ void main() {
 
     await tester.tap(find.text(AppStrings.lihatRiwayat));
     await tester.pumpAndSettle();
-    expect(find.text(AppStrings.sedangDikerjakan), findsOneWidget);
+    expect(find.text(AppStrings.riwayatSaldo), findsOneWidget);
     expect(
         tester.widget<Text>(labelRiwayat).style?.fontWeight, FontWeight.w600);
 
@@ -104,7 +106,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(AppStrings.lihatSemua).first);
     await tester.pumpAndSettle();
-    expect(find.text(AppStrings.sedangDikerjakan), findsOneWidget);
+    expect(find.text(AppStrings.riwayatSaldo), findsOneWidget);
   });
 
   testWidgets('menu fitur dan Lihat Profil & Kartu membuka halamannya',

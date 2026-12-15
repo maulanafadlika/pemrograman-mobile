@@ -64,10 +64,16 @@ abstract final class AppStrings {
   static const String riwayatTerbaru = 'Riwayat Terbaru';
   static const String jadwalPengangkutan = 'Jadwal Pengangkutan';
   static const String lihatSemua = 'Lihat semua';
-  static const String riwayatKosong = 'Belum ada riwayat saldo.';
+  static const String riwayatKosong = 'Belum ada riwayat.';
   static const String jadwalKosong = 'Belum ada jadwal pengangkutan.';
   static const String saldoBerjalan = 'Saldo';
   static const String tanpaTanggal = '-';
+
+  // Riwayat Saldo (S-08, Figma 10:709)
+  static const String riwayatSaldo = 'Riwayat Saldo';
+  static const String saldoAktif = 'Saldo Aktif';
+  static const String memuatLebihBanyak = 'Memuat lebih banyak…';
+  static String jumlahTransaksi(int jumlah) => '$jumlah transaksi';
 
   // Jenis riwayat saldo dan status jadwal (badge, CLAUDE.md)
   static const String jenisPenimbangan = 'Penimbangan';
