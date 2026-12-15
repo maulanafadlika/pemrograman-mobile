@@ -8,7 +8,7 @@ import 'package:bank_sampah_nasabah/services/app_exception.dart';
 import 'package:bank_sampah_nasabah/state/auth_state.dart';
 import 'package:bank_sampah_nasabah/state/beranda_state.dart';
 import 'package:bank_sampah_nasabah/widgets/item_riwayat.dart';
-import 'package:bank_sampah_nasabah/widgets/kartu_anggota_depan.dart';
+import 'package:bank_sampah_nasabah/widgets/kartu_anggota.dart';
 import 'package:bank_sampah_nasabah/widgets/kartu_jadwal.dart';
 import 'package:bank_sampah_nasabah/widgets/kartu_putih.dart';
 import 'package:bank_sampah_nasabah/widgets/kartu_saldo.dart';

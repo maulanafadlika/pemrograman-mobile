@@ -75,6 +75,18 @@ abstract final class AppStrings {
   static const String memuatLebihBanyak = 'Memuat lebih banyak…';
   static String jumlahTransaksi(int jumlah) => '$jumlah transaksi';
 
+  // Kartu Anggota (S-09, Figma 10:812)
+  static const String kartuAnggota = 'Kartu Anggota';
+  static const String ketukUntukMembalik = 'Ketuk kartu untuk membalik';
+  static const String balikKartu = 'Balik kartu';
+  static const String unduhPdf = 'Unduh PDF';
+  static const String keteranganPdf =
+      'PDF 2 halaman · ukuran kartu 85,6 × 53,98 mm';
+  static const String kartuTersimpan = 'Kartu anggota tersimpan.';
+  static const String buka = 'Buka';
+  static const String galatUnduhPdf = 'Gagal membuat PDF kartu. Coba lagi.';
+  static const String pratinjauKartu = 'Kartu Anggota (PDF)';
+
   // Jenis riwayat saldo dan status jadwal (badge, CLAUDE.md)
   static const String jenisPenimbangan = 'Penimbangan';
   static const String jenisKonversi = 'Konversi';

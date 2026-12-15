@@ -43,8 +43,9 @@ abstract final class AppColors {
     BoxShadow(color: shadowJauh, offset: Offset(0, 6), blurRadius: 7),
   ];
 
-  // Teks isian kartu anggota (warna template web)
+  // Kartu anggota: teks isian (warna template web) dan latar sisi belakang
   static const Color teksKartuAnggota = Color(0xFF173361);
+  static const Color kartuBelakangBg = Color(0xFFF4FAEF);
 
   /// Bayangan kartu: 0 1 2 dan 0 1 3 (Figma Shadow/Card).
   static const List<BoxShadow> shadowKartu = [

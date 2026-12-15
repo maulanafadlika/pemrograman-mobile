@@ -75,4 +75,5 @@ abstract final class AppSpacing {
   static const double kartuAnggotaNamaAtas = 61;
   static const double kartuAnggotaIdAtas = 87;
   static const double kartuAnggotaKategoriAtas = 106;
+  static const double ikonPetunjuk = 16;
 }

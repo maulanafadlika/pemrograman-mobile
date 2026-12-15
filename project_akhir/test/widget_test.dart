@@ -1,6 +1,7 @@
 import 'package:bank_sampah_nasabah/config/app_strings.dart';
 import 'package:bank_sampah_nasabah/data/dummy_auth_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_beranda_repository.dart';
+import 'package:bank_sampah_nasabah/data/dummy_kartu_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_riwayat_repository.dart';
 import 'package:bank_sampah_nasabah/main.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,7 @@ void main() {
         authRepository: DummyAuthRepository(jeda: Duration.zero),
         berandaRepository: DummyBerandaRepository(jeda: Duration.zero),
         riwayatRepository: DummyRiwayatRepository(jeda: Duration.zero),
+        kartuRepository: DummyKartuRepository(jeda: Duration.zero),
       ),
     );
 
@@ -33,6 +35,7 @@ void main() {
         authRepository: DummyAuthRepository(jeda: Duration.zero),
         berandaRepository: DummyBerandaRepository(jeda: Duration.zero),
         riwayatRepository: DummyRiwayatRepository(jeda: Duration.zero),
+        kartuRepository: DummyKartuRepository(jeda: Duration.zero),
       ),
     );
     await tester.pumpAndSettle();

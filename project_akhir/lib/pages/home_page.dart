@@ -1,9 +1,8 @@
 import 'package:bank_sampah_nasabah/config/app_routes.dart';
-import 'package:bank_sampah_nasabah/config/app_strings.dart';
 import 'package:bank_sampah_nasabah/data/beranda_repository.dart';
 import 'package:bank_sampah_nasabah/pages/beranda_tab.dart';
+import 'package:bank_sampah_nasabah/pages/kartu_tab.dart';
 import 'package:bank_sampah_nasabah/pages/riwayat_tab.dart';
-import 'package:bank_sampah_nasabah/pages/sementara_page.dart';
 import 'package:bank_sampah_nasabah/state/beranda_state.dart';
 import 'package:bank_sampah_nasabah/widgets/app_drawer.dart';
 import 'package:bank_sampah_nasabah/widgets/main_app_bar.dart';
@@ -23,6 +22,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   static const int _tabBeranda = 0;
   static const int _tabRiwayat = 1;
+  static const int _tabKartu = 2;
 
   int _tab = _tabBeranda;
 
@@ -68,7 +68,10 @@ class _HomePageState extends State<HomePage> {
               const RiwayatTab()
             else
               const SizedBox.shrink(),
-            const KontenSementara(judul: AppStrings.tabKartu),
+            if (_sudahDibuka.contains(_tabKartu))
+              const KartuTab()
+            else
+              const SizedBox.shrink(),
           ],
         ),
         bottomNavigationBar: MainBottomNav(indeks: _tab, onPilih: _pilihTab),

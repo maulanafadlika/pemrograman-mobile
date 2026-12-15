@@ -5,7 +5,9 @@ import 'package:bank_sampah_nasabah/data/auth_repository.dart';
 import 'package:bank_sampah_nasabah/data/beranda_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_auth_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_beranda_repository.dart';
+import 'package:bank_sampah_nasabah/data/dummy_kartu_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_riwayat_repository.dart';
+import 'package:bank_sampah_nasabah/data/kartu_repository.dart';
 import 'package:bank_sampah_nasabah/data/riwayat_repository.dart';
 import 'package:bank_sampah_nasabah/pages/home_page.dart';
 import 'package:bank_sampah_nasabah/pages/login_page.dart';
@@ -27,6 +29,7 @@ Future<void> main() async {
       authRepository: DummyAuthRepository(),
       berandaRepository: DummyBerandaRepository(),
       riwayatRepository: DummyRiwayatRepository(),
+      kartuRepository: DummyKartuRepository(),
     ),
   );
 }
@@ -37,12 +40,14 @@ class BankSampahApp extends StatelessWidget {
     required this.authRepository,
     required this.berandaRepository,
     required this.riwayatRepository,
+    required this.kartuRepository,
   });
 
   /// Repository dummy sekarang; versi API nanti tanpa mengubah UI.
   final AuthRepository authRepository;
   final BerandaRepository berandaRepository;
   final RiwayatRepository riwayatRepository;
+  final KartuRepository kartuRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -50,6 +55,7 @@ class BankSampahApp extends StatelessWidget {
       providers: [
         Provider<BerandaRepository>.value(value: berandaRepository),
         Provider<RiwayatRepository>.value(value: riwayatRepository),
+        Provider<KartuRepository>.value(value: kartuRepository),
         ChangeNotifierProvider(create: (_) => AuthState(authRepository)),
         ChangeNotifierProvider(create: (_) => PrivasiSaldoState()),
       ],
