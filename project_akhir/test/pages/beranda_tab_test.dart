@@ -2,6 +2,7 @@ import 'package:bank_sampah_nasabah/config/app_strings.dart';
 import 'package:bank_sampah_nasabah/data/beranda_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_auth_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_beranda_repository.dart';
+import 'package:bank_sampah_nasabah/data/dummy_jadwal_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_kartu_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_konversi_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_pencairan_repository.dart';
@@ -35,6 +36,7 @@ Future<void> _bukaBeranda(WidgetTester tester, BerandaRepository repo) async {
       konversiRepository: DummyKonversiRepository(jeda: Duration.zero),
       penimbanganRepository: DummyPenimbanganRepository(jeda: Duration.zero),
       pencairanRepository: DummyPencairanRepository(jeda: Duration.zero),
+      jadwalRepository: DummyJadwalRepository(jeda: Duration.zero),
     ),
   );
   await tester.pumpAndSettle();

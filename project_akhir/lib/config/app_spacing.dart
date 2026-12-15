@@ -73,6 +73,11 @@ abstract final class AppSpacing {
   // Ikon metode pencairan (Tunai/Transfer)
   static const double ikonMetode = 14;
 
+  // Kondisi kosong Jadwal (Figma 11:1033): border putus-putus
+  static const double kosongVertikal = 20;
+  static const double garisPutus = 4;
+  static const double celahPutus = 3;
+
   // Badge (Figma 9:644)
   static const double badgeHorizontal = 10;
   static const double badgeVertikal = 3;

@@ -113,6 +113,11 @@ abstract final class AppStrings {
   static const String metodeTunai = 'Tunai';
   static const String metodeTransfer = 'Transfer';
 
+  // Jadwal (S-07, Figma 11:982)
+  static const String pengangkutanSampah = 'Pengangkutan Sampah';
+  static const String konversiEmas = 'Konversi Emas';
+  static const String jadwalBelumTersedia = 'Jadwal belum tersedia';
+
   // Jenis riwayat saldo dan status jadwal (badge, CLAUDE.md)
   static const String jenisPenimbangan = 'Penimbangan';
   static const String jenisKonversi = 'Konversi';

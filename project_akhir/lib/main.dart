@@ -5,23 +5,25 @@ import 'package:bank_sampah_nasabah/data/auth_repository.dart';
 import 'package:bank_sampah_nasabah/data/beranda_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_auth_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_beranda_repository.dart';
+import 'package:bank_sampah_nasabah/data/dummy_jadwal_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_kartu_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_konversi_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_pencairan_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_penimbangan_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_riwayat_repository.dart';
+import 'package:bank_sampah_nasabah/data/jadwal_repository.dart';
 import 'package:bank_sampah_nasabah/data/kartu_repository.dart';
 import 'package:bank_sampah_nasabah/data/konversi_repository.dart';
 import 'package:bank_sampah_nasabah/data/pencairan_repository.dart';
 import 'package:bank_sampah_nasabah/data/penimbangan_repository.dart';
 import 'package:bank_sampah_nasabah/data/riwayat_repository.dart';
 import 'package:bank_sampah_nasabah/pages/home_page.dart';
+import 'package:bank_sampah_nasabah/pages/jadwal_page.dart';
 import 'package:bank_sampah_nasabah/pages/konversi_page.dart';
 import 'package:bank_sampah_nasabah/pages/pencairan_page.dart';
 import 'package:bank_sampah_nasabah/pages/transaksi_penimbangan_page.dart';
 import 'package:bank_sampah_nasabah/pages/login_page.dart';
 import 'package:bank_sampah_nasabah/pages/profil_page.dart';
-import 'package:bank_sampah_nasabah/pages/sementara_page.dart';
 import 'package:bank_sampah_nasabah/pages/splash_page.dart';
 import 'package:bank_sampah_nasabah/state/auth_state.dart';
 import 'package:bank_sampah_nasabah/state/privasi_saldo_state.dart';
@@ -42,6 +44,7 @@ Future<void> main() async {
       konversiRepository: DummyKonversiRepository(),
       penimbanganRepository: DummyPenimbanganRepository(),
       pencairanRepository: DummyPencairanRepository(),
+      jadwalRepository: DummyJadwalRepository(),
     ),
   );
 }
@@ -56,6 +59,7 @@ class BankSampahApp extends StatelessWidget {
     required this.konversiRepository,
     required this.penimbanganRepository,
     required this.pencairanRepository,
+    required this.jadwalRepository,
   });
 
   /// Repository dummy sekarang; versi API nanti tanpa mengubah UI.
@@ -66,6 +70,7 @@ class BankSampahApp extends StatelessWidget {
   final KonversiRepository konversiRepository;
   final PenimbanganRepository penimbanganRepository;
   final PencairanRepository pencairanRepository;
+  final JadwalRepository jadwalRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +82,7 @@ class BankSampahApp extends StatelessWidget {
         Provider<KonversiRepository>.value(value: konversiRepository),
         Provider<PenimbanganRepository>.value(value: penimbanganRepository),
         Provider<PencairanRepository>.value(value: pencairanRepository),
+        Provider<JadwalRepository>.value(value: jadwalRepository),
         ChangeNotifierProvider(create: (_) => AuthState(authRepository)),
         ChangeNotifierProvider(create: (_) => PrivasiSaldoState()),
       ],
@@ -93,8 +99,7 @@ class BankSampahApp extends StatelessWidget {
           AppRoutes.konversi: (_) => const KonversiPage(),
           AppRoutes.transaksi: (_) => const TransaksiPenimbanganPage(),
           AppRoutes.pencairan: (_) => const PencairanPage(),
-          AppRoutes.jadwal: (_) =>
-              const SementaraPage(judul: AppStrings.menuJadwal),
+          AppRoutes.jadwal: (_) => const JadwalPage(),
           AppRoutes.profil: (_) => const ProfilPage(),
         },
       ),
