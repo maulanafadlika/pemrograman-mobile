@@ -59,6 +59,8 @@ abstract final class AppTheme {
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.primary,
           foregroundColor: AppColors.onPrimary,
+          disabledBackgroundColor: AppColors.primaryNonaktif,
+          disabledForegroundColor: AppColors.onPrimary,
           minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
           shape: const StadiumBorder(),
           textStyle: AppTextStyles.tombol,
@@ -98,9 +100,11 @@ abstract final class AppTheme {
       fillColor: AppColors.background,
       contentPadding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.lg,
-        vertical: AppSpacing.md,
+        vertical: AppSpacing.inputPaddingVertikal,
       ),
-      hintStyle: AppTextStyles.isi.copyWith(color: AppColors.textSecondary),
+      hintStyle: AppTextStyles.placeholder,
+      errorStyle: AppTextStyles.galat,
+      suffixIconColor: AppColors.textPlaceholder,
       border: border(AppColors.border),
       enabledBorder: border(AppColors.border),
       focusedBorder: border(AppColors.primary),

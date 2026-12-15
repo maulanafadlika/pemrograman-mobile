@@ -9,12 +9,14 @@ abstract final class AppColors {
   static const Color ikonBg = Color(0xFFDCFCE7); // green-100
   static const Color whatsapp = Color(0xFF22C55E); // green-500
   static const Color onPrimary = Color(0xFFFFFFFF);
+  static const Color primaryNonaktif = Color(0x9915803D); // primary 60%
 
   // Netral
   static const Color background = Color(0xFFF9FAFB); // gray-50
   static const Color surface = Color(0xFFFFFFFF);
   static const Color text = Color(0xFF111827); // gray-900
   static const Color textSecondary = Color(0xFF6B7280); // gray-500
+  static const Color textPlaceholder = Color(0xFF9CA3AF); // gray-400
   static const Color border = Color(0xFFE5E7EB); // gray-200
   static const Color shadow = Color(0x1A000000); // hitam 10%
 
