@@ -105,6 +105,14 @@ abstract final class AppStrings {
   static String hargaPerSatuan(String harga, String satuan) =>
       '@ $harga/$satuan';
 
+  // Pencairan Dana (S-06, Figma 11:929)
+  static const String riwayatPencairan = 'Riwayat Pencairan';
+  static const String pencairanKosong = 'Belum ada riwayat pencairan.';
+  static const String infoPencairan =
+      'Untuk mengajukan pencairan, hubungi admin langsung.';
+  static const String metodeTunai = 'Tunai';
+  static const String metodeTransfer = 'Transfer';
+
   // Jenis riwayat saldo dan status jadwal (badge, CLAUDE.md)
   static const String jenisPenimbangan = 'Penimbangan';
   static const String jenisKonversi = 'Konversi';

@@ -35,6 +35,10 @@ String formatTanggalPanjang(DateTime tanggal) =>
 /// Jam saja dengan zona waktu: "10.12 WIB" (waktu sudah WIB).
 String formatJam(DateTime tanggal) => '${_jam.format(tanggal)} WIB';
 
+/// Tanggal dan jam WIB: "7 Okt 2026 · 15.40 WIB".
+String formatTanggalJamWib(DateTime tanggal) =>
+    '${formatTanggal(tanggal)} · ${formatJam(tanggal)}';
+
 /// Bulan singkat di kotak tanggal jadwal: "Nov".
 String formatBulanPendek(DateTime tanggal) => _bulanPendek.format(tanggal);
 

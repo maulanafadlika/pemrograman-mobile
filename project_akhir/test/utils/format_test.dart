@@ -49,6 +49,13 @@ void main() {
     });
   });
 
+  test('formatTanggalJamWib', () {
+    expect(
+      formatTanggalJamWib(DateTime(2026, 10, 7, 15, 40)),
+      '7 Okt 2026 · 15.40 WIB',
+    );
+  });
+
   test('formatJam dengan zona WIB', () {
     expect(formatJam(DateTime(2026, 10, 20, 10, 12)), '10.12 WIB');
     expect(formatJam(DateTime(2026, 7, 2, 9, 5)), '09.05 WIB');

@@ -7,7 +7,7 @@ import 'package:bank_sampah_nasabah/widgets/back_app_bar.dart';
 import 'package:bank_sampah_nasabah/widgets/daftar_berhalaman.dart';
 import 'package:bank_sampah_nasabah/widgets/item_status.dart';
 import 'package:bank_sampah_nasabah/widgets/kartu_saldo.dart';
-import 'package:bank_sampah_nasabah/widgets/kotak_peringatan.dart';
+import 'package:bank_sampah_nasabah/widgets/kotak_info.dart';
 import 'package:bank_sampah_nasabah/widgets/section_header.dart';
 import 'package:bank_sampah_nasabah/widgets/tombol_whatsapp.dart';
 import 'package:flutter/material.dart';
@@ -33,7 +33,7 @@ class KonversiPage extends StatelessWidget {
               berdiri: true,
             ),
             if (respons.adaMenunggu)
-              const KotakPeringatan(pesan: AppStrings.konversiMenunggu),
+              const KotakInfo.peringatan(pesan: AppStrings.konversiMenunggu),
             const SectionHeader(judul: AppStrings.riwayatKonversi),
           ],
           item: (konversi) => ItemStatus(

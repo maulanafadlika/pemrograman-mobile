@@ -7,7 +7,7 @@ import 'package:bank_sampah_nasabah/pages/konversi_page.dart';
 import 'package:bank_sampah_nasabah/services/app_exception.dart';
 import 'package:bank_sampah_nasabah/state/privasi_saldo_state.dart';
 import 'package:bank_sampah_nasabah/widgets/item_status.dart';
-import 'package:bank_sampah_nasabah/widgets/kotak_peringatan.dart';
+import 'package:bank_sampah_nasabah/widgets/kotak_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -74,7 +74,7 @@ void main() {
     });
     await _buka(tester, _RepoPalsu([kosong]));
 
-    expect(find.byType(KotakPeringatan), findsNothing);
+    expect(find.byType(KotakInfo), findsNothing);
     expect(find.text(AppStrings.konversiKosong), findsOneWidget);
   });
 

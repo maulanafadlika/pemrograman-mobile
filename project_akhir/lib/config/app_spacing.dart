@@ -70,6 +70,9 @@ abstract final class AppSpacing {
   static const double rincianGap = 10;
   static const double garisTipis = 1;
 
+  // Ikon metode pencairan (Tunai/Transfer)
+  static const double ikonMetode = 14;
+
   // Badge (Figma 9:644)
   static const double badgeHorizontal = 10;
   static const double badgeVertikal = 3;

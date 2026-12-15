@@ -129,6 +129,9 @@ abstract final class AppTextStyles {
   static final TextStyle nilaiTotal =
       _inter(16, FontWeight.w800, AppColors.masuk);
 
+  /// Pesan kotak info: 13, w500, hijau tua.
+  static final TextStyle info = _inter(13, FontWeight.w500, AppColors.infoText);
+
   /// Badge: 12, w600. Warna dari BadgeColors.
   static final TextStyle badge = _inter(12, FontWeight.w600);
 
