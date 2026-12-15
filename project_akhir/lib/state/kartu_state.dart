@@ -3,22 +3,11 @@ import 'package:bank_sampah_nasabah/models/kartu_anggota.dart';
 import 'package:bank_sampah_nasabah/services/app_exception.dart';
 import 'package:bank_sampah_nasabah/services/kartu_pdf.dart' as kartu_pdf;
 import 'package:bank_sampah_nasabah/services/penyimpanan_file.dart' as berkas;
+import 'package:bank_sampah_nasabah/services/penyimpanan_file.dart'
+    show PenyimpanPdf, UnduhanPdf;
 import 'package:flutter/foundation.dart';
 
 typedef PembuatPdfKartu = Future<Uint8List> Function(KartuAnggota kartu);
-typedef PenyimpanPdf = Future<String?> Function(String namaFile, Uint8List isi);
-
-/// PDF kartu yang sudah dibuat dan disimpan.
-@immutable
-class UnduhanPdf {
-  const UnduhanPdf({required this.namaFile, required this.isi, this.lokasi});
-
-  final String namaFile;
-  final Uint8List isi;
-
-  /// Lokasi berkas di perangkat; null bila diunduh lewat browser.
-  final String? lokasi;
-}
 
 /// State Kartu Anggota: data /kartu-anggota dan pembuatan PDF.
 class KartuState extends ChangeNotifier {

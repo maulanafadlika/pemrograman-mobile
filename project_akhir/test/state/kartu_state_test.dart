@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:bank_sampah_nasabah/data/dummy_kartu_repository.dart';
 import 'package:bank_sampah_nasabah/models/kartu_anggota.dart';
+import 'package:bank_sampah_nasabah/services/penyimpanan_file.dart';
 import 'package:bank_sampah_nasabah/state/kartu_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 

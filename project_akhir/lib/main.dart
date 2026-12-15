@@ -10,12 +10,14 @@ import 'package:bank_sampah_nasabah/data/dummy_kartu_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_konversi_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_pencairan_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_penimbangan_repository.dart';
+import 'package:bank_sampah_nasabah/data/dummy_profil_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_riwayat_repository.dart';
 import 'package:bank_sampah_nasabah/data/jadwal_repository.dart';
 import 'package:bank_sampah_nasabah/data/kartu_repository.dart';
 import 'package:bank_sampah_nasabah/data/konversi_repository.dart';
 import 'package:bank_sampah_nasabah/data/pencairan_repository.dart';
 import 'package:bank_sampah_nasabah/data/penimbangan_repository.dart';
+import 'package:bank_sampah_nasabah/data/profil_repository.dart';
 import 'package:bank_sampah_nasabah/data/riwayat_repository.dart';
 import 'package:bank_sampah_nasabah/pages/home_page.dart';
 import 'package:bank_sampah_nasabah/pages/jadwal_page.dart';
@@ -45,6 +47,7 @@ Future<void> main() async {
       penimbanganRepository: DummyPenimbanganRepository(),
       pencairanRepository: DummyPencairanRepository(),
       jadwalRepository: DummyJadwalRepository(),
+      profilRepository: DummyProfilRepository(),
     ),
   );
 }
@@ -60,6 +63,7 @@ class BankSampahApp extends StatelessWidget {
     required this.penimbanganRepository,
     required this.pencairanRepository,
     required this.jadwalRepository,
+    required this.profilRepository,
   });
 
   /// Repository dummy sekarang; versi API nanti tanpa mengubah UI.
@@ -71,6 +75,7 @@ class BankSampahApp extends StatelessWidget {
   final PenimbanganRepository penimbanganRepository;
   final PencairanRepository pencairanRepository;
   final JadwalRepository jadwalRepository;
+  final ProfilRepository profilRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -83,6 +88,7 @@ class BankSampahApp extends StatelessWidget {
         Provider<PenimbanganRepository>.value(value: penimbanganRepository),
         Provider<PencairanRepository>.value(value: pencairanRepository),
         Provider<JadwalRepository>.value(value: jadwalRepository),
+        Provider<ProfilRepository>.value(value: profilRepository),
         ChangeNotifierProvider(create: (_) => AuthState(authRepository)),
         ChangeNotifierProvider(create: (_) => PrivasiSaldoState()),
       ],

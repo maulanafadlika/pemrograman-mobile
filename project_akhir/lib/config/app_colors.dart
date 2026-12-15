@@ -18,6 +18,7 @@ abstract final class AppColors {
   static const Color textSecondary = Color(0xFF6B7280); // gray-500
   static const Color textPlaceholder = Color(0xFF9CA3AF); // gray-400
   static const Color border = Color(0xFFE5E7EB); // gray-200
+  static const Color muted = Color(0xFFF3F4F6); // gray-100, kotak ikon menu
   static const Color shadow = Color(0x1A000000); // hitam 10%
   static const Color scrim = Color(0x80121726); // overlay drawer 50%
 

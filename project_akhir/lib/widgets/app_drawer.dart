@@ -12,6 +12,7 @@ class AppDrawer extends StatelessWidget {
     super.key,
     required this.berandaAktif,
     required this.onBeranda,
+    required this.onProfil,
   });
 
   /// Menu Beranda disorot bila tab Beranda sedang tampil.
@@ -19,6 +20,9 @@ class AppDrawer extends StatelessWidget {
 
   /// Kembali ke tab Beranda; drawer sudah ditutup sebelum dipanggil.
   final VoidCallback onBeranda;
+
+  /// Buka Profil lewat layar utama; drawer sudah ditutup sebelum dipanggil.
+  final VoidCallback onProfil;
 
   static const String ilustrasiFooter = 'assets/images/garbage.png';
 
@@ -31,7 +35,6 @@ class AppDrawer extends StatelessWidget {
       AppRoutes.pencairan,
     ),
     (Icons.calendar_today_outlined, AppStrings.menuJadwal, AppRoutes.jadwal),
-    (Icons.person_outline, AppStrings.menuProfil, AppRoutes.profil),
   ];
 
   @override
@@ -65,6 +68,15 @@ class AppDrawer extends StatelessWidget {
                         ..pushNamed(route),
                     ),
                   ],
+                  const SizedBox(height: AppSpacing.xs),
+                  _MenuDrawer(
+                    ikon: Icons.person_outline,
+                    label: AppStrings.menuProfil,
+                    onTap: () {
+                      navigator.pop();
+                      onProfil();
+                    },
+                  ),
                 ],
               ),
             ),

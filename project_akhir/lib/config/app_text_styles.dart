@@ -136,6 +136,11 @@ abstract final class AppTextStyles {
   static final TextStyle judulKosong =
       _inter(13, FontWeight.w600, AppColors.textSecondary);
 
+  /// Profil: nama 17 w700; ID member 13 w500 abu-abu.
+  static final TextStyle namaProfil = _inter(17, FontWeight.w700);
+  static final TextStyle idMemberProfil =
+      _inter(13, FontWeight.w500, AppColors.textSecondary);
+
   /// Badge: 12, w600. Warna dari BadgeColors.
   static final TextStyle badge = _inter(12, FontWeight.w600);
 

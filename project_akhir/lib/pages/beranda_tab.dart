@@ -20,10 +20,17 @@ import 'package:provider/provider.dart';
 /// Tab Beranda (S-03): sapaan, kartu saldo & nasabah, fitur utama,
 /// riwayat terbaru, dan jadwal pengangkutan. Butuh [BerandaState].
 class BerandaTab extends StatelessWidget {
-  const BerandaTab({super.key, required this.onLihatRiwayat});
+  const BerandaTab({
+    super.key,
+    required this.onLihatRiwayat,
+    required this.onLihatProfil,
+  });
 
   /// Pindah ke tab Riwayat.
   final VoidCallback onLihatRiwayat;
+
+  /// Buka Profil (lewat layar utama).
+  final VoidCallback onLihatProfil;
 
   /// Pull-to-refresh. Bila gagal saat data lama masih ada, data lama tetap
   /// tampil dan galat diberitahukan lewat SnackBar.
@@ -53,7 +60,10 @@ class BerandaTab extends StatelessWidget {
         children: [
           const _Sapaan(),
           const SizedBox(height: AppSpacing.lg),
-          _Ringkasan(onLihatRiwayat: onLihatRiwayat),
+          _Ringkasan(
+            onLihatRiwayat: onLihatRiwayat,
+            onLihatProfil: onLihatProfil,
+          ),
           const SizedBox(height: AppSpacing.lg),
           const SectionHeader(judul: AppStrings.fiturUtama),
           const SizedBox(height: AppSpacing.lg),
@@ -86,16 +96,24 @@ class _Sapaan extends StatelessWidget {
 
 /// Kartu saldo & nasabah, atau kondisi memuat / galat sebelum data ada.
 class _Ringkasan extends StatelessWidget {
-  const _Ringkasan({required this.onLihatRiwayat});
+  const _Ringkasan({
+    required this.onLihatRiwayat,
+    required this.onLihatProfil,
+  });
 
   final VoidCallback onLihatRiwayat;
+  final VoidCallback onLihatProfil;
 
   @override
   Widget build(BuildContext context) {
     final data = context.select<BerandaState, Dashboard?>((s) => s.data);
     final galat = context.select<BerandaState, AppException?>((s) => s.galat);
     if (data != null) {
-      return _KartuSaldoNasabah(data: data, onLihatRiwayat: onLihatRiwayat);
+      return _KartuSaldoNasabah(
+        data: data,
+        onLihatRiwayat: onLihatRiwayat,
+        onLihatProfil: onLihatProfil,
+      );
     }
     if (galat != null) {
       return KeadaanMuat.galat(
@@ -109,10 +127,15 @@ class _Ringkasan extends StatelessWidget {
 
 /// Satu kartu: atas saldo bergradien, bawah kartu nasabah (PRD 5.4).
 class _KartuSaldoNasabah extends StatelessWidget {
-  const _KartuSaldoNasabah({required this.data, required this.onLihatRiwayat});
+  const _KartuSaldoNasabah({
+    required this.data,
+    required this.onLihatRiwayat,
+    required this.onLihatProfil,
+  });
 
   final Dashboard data;
   final VoidCallback onLihatRiwayat;
+  final VoidCallback onLihatProfil;
 
   @override
   Widget build(BuildContext context) {
@@ -140,8 +163,7 @@ class _KartuSaldoNasabah extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.md),
                 OutlinedButton(
-                  onPressed: () =>
-                      Navigator.of(context).pushNamed(AppRoutes.profil),
+                  onPressed: onLihatProfil,
                   child: const Text(AppStrings.lihatProfilKartu),
                 ),
               ],

@@ -120,6 +120,21 @@ abstract final class AppStrings {
   static const String jadwalKonversiBelumTersedia =
       'Jadwal konversi belum tersedia';
 
+  // Profil (S-10, Figma 11:1040)
+  static const String labelEmail = 'Email';
+  static const String labelNoTelepon = 'No. Telepon';
+  static const String labelAlamat = 'Alamat';
+  static const String pengaturanAkun = 'Pengaturan Akun';
+  static const String lihatKartuAnggota = 'Lihat Kartu Anggota';
+  static const String gantiFoto = 'Ganti Foto';
+  static const String hapusFoto = 'Hapus Foto';
+  static const String gantiPassword = 'Ganti Password';
+  static const String unduhManualBook = 'Unduh Manual Book';
+  static const String manualBookTersimpan = 'Manual book tersimpan.';
+  static const String galatUnduhManualBook =
+      'Gagal mengunduh manual book. Coba lagi.';
+  static const String pratinjauManualBook = 'Manual Book (PDF)';
+
   // Jenis riwayat saldo dan status jadwal (badge, CLAUDE.md)
   static const String jenisPenimbangan = 'Penimbangan';
   static const String jenisKonversi = 'Konversi';

@@ -78,6 +78,13 @@ abstract final class AppSpacing {
   static const double garisPutus = 4;
   static const double celahPutus = 3;
 
+  // Profil (Figma 11:1040)
+  static const double fotoProfilBesar = 64;
+  static const double infoAkunGap = 14;
+  static const double pengaturanPadding = 6;
+  static const double pengaturanGap = 2;
+  static const double ikonChevron = 20;
+
   // Badge (Figma 9:644)
   static const double badgeHorizontal = 10;
   static const double badgeVertikal = 3;

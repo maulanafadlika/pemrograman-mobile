@@ -8,9 +8,11 @@ import 'package:bank_sampah_nasabah/data/dummy_kartu_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_konversi_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_pencairan_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_penimbangan_repository.dart';
+import 'package:bank_sampah_nasabah/data/dummy_profil_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_riwayat_repository.dart';
 import 'package:bank_sampah_nasabah/main.dart';
 import 'package:bank_sampah_nasabah/widgets/main_bottom_nav.dart';
+import 'package:bank_sampah_nasabah/pages/profil_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,6 +29,7 @@ Future<void> _masuk(WidgetTester tester) async {
       penimbanganRepository: DummyPenimbanganRepository(jeda: Duration.zero),
       pencairanRepository: DummyPencairanRepository(jeda: Duration.zero),
       jadwalRepository: DummyJadwalRepository(jeda: Duration.zero),
+      profilRepository: DummyProfilRepository(jeda: Duration.zero),
     ),
   );
   await tester.pumpAndSettle();
@@ -145,13 +148,35 @@ void main() {
     expect(find.byType(SnackBar), findsNothing);
   });
 
+  testWidgets('Profil → Lihat Kartu Anggota kembali ke tab Kartu',
+      (tester) async {
+    await _masuk(tester);
+    await tester.tap(find.byTooltip(AppStrings.menuProfil));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(AppStrings.lihatKartuAnggota));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.lihatKartuAnggota), findsNothing);
+    expect(find.text(AppStrings.unduhPdf), findsOneWidget);
+  });
+
   testWidgets('foto profil → Profil; Keluar perlu konfirmasi lalu ke Login',
       (tester) async {
     await _masuk(tester);
     await tester.tap(find.byTooltip(AppStrings.menuProfil));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.widgetWithText(OutlinedButton, AppStrings.keluar));
+    final tombolKeluar = find.widgetWithText(OutlinedButton, AppStrings.keluar);
+    await tester.scrollUntilVisible(
+      tombolKeluar,
+      200,
+      scrollable: find.descendant(
+        of: find.byType(ProfilPage),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.tap(tombolKeluar);
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.keluarKonfirmasi), findsOneWidget);
 
@@ -160,7 +185,7 @@ void main() {
     expect(find.text(AppStrings.keluarKonfirmasi), findsNothing);
     expect(find.byTooltip(AppStrings.kembali), findsOneWidget); // masih Profil
 
-    await tester.tap(find.widgetWithText(OutlinedButton, AppStrings.keluar));
+    await tester.tap(tombolKeluar);
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, AppStrings.keluar));
     await tester.pumpAndSettle();
