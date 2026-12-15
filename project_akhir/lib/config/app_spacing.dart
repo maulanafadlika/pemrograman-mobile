@@ -64,6 +64,12 @@ abstract final class AppSpacing {
   static const double infoGap = 10;
   static const double ikonInfo = 20;
 
+  // Kartu transaksi penimbangan (Figma 9:772, 11:852)
+  static const double kolomBerat = 52;
+  static const double kolomSubtotal = 76;
+  static const double rincianGap = 10;
+  static const double garisTipis = 1;
+
   // Badge (Figma 9:644)
   static const double badgeHorizontal = 10;
   static const double badgeVertikal = 3;

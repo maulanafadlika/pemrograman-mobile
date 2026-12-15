@@ -93,6 +93,18 @@ abstract final class AppStrings {
   static const String konversiMenunggu =
       'Ada pengajuan konversi yang menunggu persetujuan.';
 
+  // Transaksi Penimbangan (S-05, Figma 11:846)
+  static const String penimbanganKosong = 'Belum ada transaksi penimbangan.';
+  static const String kolomKategori = 'KATEGORI';
+  static const String kolomBerat = 'BERAT';
+  static const String kolomSubtotal = 'SUBTOTAL';
+  static const String totalSampah = 'Total Sampah';
+  static const String jasaAngkut = 'Jasa Angkut';
+  static const String residuKebijakan = 'Residu Kebijakan';
+  static const String totalDiterima = 'Total Diterima';
+  static String hargaPerSatuan(String harga, String satuan) =>
+      '@ $harga/$satuan';
+
   // Jenis riwayat saldo dan status jadwal (badge, CLAUDE.md)
   static const String jenisPenimbangan = 'Penimbangan';
   static const String jenisKonversi = 'Konversi';

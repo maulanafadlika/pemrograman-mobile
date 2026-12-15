@@ -20,6 +20,13 @@ int bulatDari(Object? nilai) => switch (nilai) {
       _ => 0,
     };
 
+/// Bilangan desimal (berat kg); teks angka dibaca; selain itu 0.
+double desimalDari(Object? nilai) => switch (nilai) {
+      num n => n.toDouble(),
+      String s => double.tryParse(s) ?? 0,
+      _ => 0,
+    };
+
 /// Objek JSON; selain Map → map kosong.
 Map<String, dynamic> objekDari(Object? nilai) =>
     nilai is Map<String, dynamic> ? nilai : const {};

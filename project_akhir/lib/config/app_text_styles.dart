@@ -107,6 +107,28 @@ abstract final class AppTextStyles {
   static final TextStyle peringatan =
       _inter(13, FontWeight.w500, AppColors.peringatanText);
 
+  /// Rincian penimbangan (Figma 11:852).
+  /// Kepala tabel 11 w600 abu-abu; harga per satuan 11 w400 abu-abu.
+  static final TextStyle kepalaTabel =
+      _inter(11, FontWeight.w600, AppColors.textSecondary);
+  static final TextStyle hargaSatuan =
+      _inter(11, FontWeight.w400, AppColors.textSecondary);
+
+  /// Kategori 13 w600; subtotal 13 w500; label ringkasan 13 w400 abu-abu.
+  static final TextStyle isiKecilTebal = _inter(13, FontWeight.w600);
+  static final TextStyle isiKecilSedang = _inter(13, FontWeight.w500);
+  static final TextStyle labelRingkasan =
+      _inter(13, FontWeight.w400, AppColors.textSecondary);
+
+  /// Potongan (Jasa Angkut, Residu): 13 w600 merah.
+  static final TextStyle potongan =
+      _inter(13, FontWeight.w600, AppColors.keluar);
+
+  /// Total Diterima: label 14 w700, nilai 16 w800 hijau.
+  static final TextStyle labelTotal = _inter(14, FontWeight.w700);
+  static final TextStyle nilaiTotal =
+      _inter(16, FontWeight.w800, AppColors.masuk);
+
   /// Badge: 12, w600. Warna dari BadgeColors.
   static final TextStyle badge = _inter(12, FontWeight.w600);
 

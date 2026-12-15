@@ -10,11 +10,13 @@ class KartuPutih extends StatelessWidget {
     required this.child,
     this.padding = EdgeInsets.zero,
     this.onTap,
+    this.warnaBorder = AppColors.border,
   });
 
   final Widget child;
   final EdgeInsetsGeometry padding;
   final VoidCallback? onTap;
+  final Color warnaBorder;
 
   static const BorderRadius _sudut =
       BorderRadius.all(Radius.circular(AppSpacing.radiusCard));
@@ -28,9 +30,9 @@ class KartuPutih extends StatelessWidget {
       ),
       child: Material(
         color: AppColors.surface,
-        shape: const RoundedRectangleBorder(
+        shape: RoundedRectangleBorder(
           borderRadius: _sudut,
-          side: BorderSide(color: AppColors.border),
+          side: BorderSide(color: warnaBorder),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
