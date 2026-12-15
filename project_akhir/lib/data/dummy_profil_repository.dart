@@ -1,6 +1,7 @@
 import 'package:bank_sampah_nasabah/data/profil_repository.dart';
 import 'package:bank_sampah_nasabah/models/json_parse.dart';
 import 'package:bank_sampah_nasabah/models/profil.dart';
+import 'package:bank_sampah_nasabah/services/pemilih_foto.dart';
 import 'package:flutter/services.dart';
 
 /// Data contoh Profil (mockup Figma S-10) selama API belum tersedia.
@@ -8,6 +9,14 @@ class DummyProfilRepository implements ProfilRepository {
   DummyProfilRepository({this.jeda = const Duration(milliseconds: 600)});
 
   final Duration jeda;
+
+  /// Foto "di server" selama aplikasi berjalan (awalnya belum ada).
+  String? _fotoUrl;
+
+  /// Alamat contoh foto yang diunggah; gambar sebenarnya ditampilkan dari
+  /// isi berkas yang dipilih (FotoProfilState).
+  static const String contohFotoUrl =
+      'https://contoh.id/storage/photos/budi.jpg';
 
   static const Map<String, dynamic> contohJson = {
     'data': {
@@ -24,7 +33,19 @@ class DummyProfilRepository implements ProfilRepository {
   @override
   Future<Profil> ambilProfil() async {
     await Future<void>.delayed(jeda);
-    return Profil.fromJson(objekDari(contohJson['data']));
+    return Profil.fromJson(objekDari(contohJson['data'])).denganFoto(_fotoUrl);
+  }
+
+  @override
+  Future<String?> unggahFoto(FotoDipilih foto) async {
+    await Future<void>.delayed(jeda);
+    return _fotoUrl = contohFotoUrl;
+  }
+
+  @override
+  Future<void> hapusFoto() async {
+    await Future<void>.delayed(jeda);
+    _fotoUrl = null;
   }
 
   /// Salinan manual book nasabah dari web (`Manual Book Bank Sampah -

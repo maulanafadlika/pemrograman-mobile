@@ -13,6 +13,7 @@ class MenuPengaturan extends StatelessWidget {
     required this.onTap,
     this.bahaya = false,
     this.memuat = false,
+    this.panah = true,
   });
 
   final IconData ikon;
@@ -22,6 +23,9 @@ class MenuPengaturan extends StatelessWidget {
   final VoidCallback? onTap;
   final bool bahaya;
   final bool memuat;
+
+  /// Panah kanan; false untuk pilihan di bottom sheet.
+  final bool panah;
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +67,7 @@ class MenuPengaturan extends StatelessWidget {
                   strokeWidth: AppSpacing.loadingMiniStroke,
                 ),
               )
-            else
+            else if (panah)
               const Icon(
                 Icons.chevron_right_rounded,
                 size: AppSpacing.ikonChevron,

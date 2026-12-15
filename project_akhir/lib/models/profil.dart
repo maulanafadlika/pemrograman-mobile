@@ -38,4 +38,15 @@ class Profil {
 
   /// Null = belum punya foto (tampil foto default web).
   final String? fotoUrl;
+
+  /// Salinan dengan foto baru; null = foto dihapus.
+  Profil denganFoto(String? fotoUrl) => Profil(
+        nama: nama,
+        idMember: idMember,
+        kategori: kategori,
+        email: email,
+        noTelepon: noTelepon,
+        alamat: alamat,
+        fotoUrl: fotoUrl,
+      );
 }

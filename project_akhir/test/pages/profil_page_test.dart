@@ -8,6 +8,7 @@ import 'package:bank_sampah_nasabah/models/json_parse.dart';
 import 'package:bank_sampah_nasabah/models/profil.dart';
 import 'package:bank_sampah_nasabah/pages/profil_page.dart';
 import 'package:bank_sampah_nasabah/services/app_exception.dart';
+import 'package:bank_sampah_nasabah/services/pemilih_foto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -26,6 +27,12 @@ class _RepoPalsu implements ProfilRepository {
     if (berikut is AppException) throw berikut;
     return berikut as Profil;
   }
+
+  @override
+  Future<String?> unggahFoto(FotoDipilih foto) async => null;
+
+  @override
+  Future<void> hapusFoto() async {}
 
   /// Gagal agar tidak menyentuh sistem berkas di test.
   @override
@@ -103,5 +110,37 @@ void main() {
     await tester.tap(find.text(AppStrings.cobaLagi));
     await tester.pumpAndSettle();
     expect(find.text('Budi Santoso'), findsOneWidget);
+  });
+
+  testWidgets('Ganti Foto membuka bottom sheet; Batal menutupnya',
+      (tester) async {
+    await _buka(tester, _RepoPalsu([_contoh]));
+
+    await tester.tap(find.text(AppStrings.gantiFoto));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.keteranganFoto), findsOneWidget);
+    expect(find.text(AppStrings.pilihDariGaleri), findsOneWidget);
+
+    await tester.tap(find.text(AppStrings.batal));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.keteranganFoto), findsNothing);
+  });
+
+  testWidgets('Hapus Foto perlu konfirmasi lalu barisnya hilang',
+      (tester) async {
+    await _buka(
+      tester,
+      _RepoPalsu([_contoh.denganFoto('https://contoh.id/foto.jpg')]),
+    );
+
+    await tester.tap(find.text(AppStrings.hapusFoto));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.hapusFotoKonfirmasi), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(TextButton, AppStrings.hapus));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.fotoDihapus), findsOneWidget);
+    expect(find.text(AppStrings.hapusFoto), findsNothing);
   });
 }

@@ -141,6 +141,9 @@ abstract final class AppTextStyles {
   static final TextStyle idMemberProfil =
       _inter(13, FontWeight.w500, AppColors.textSecondary);
 
+  /// Judul bottom sheet: 17, w700.
+  static final TextStyle judulSheet = _inter(17, FontWeight.w700);
+
   /// Badge: 12, w600. Warna dari BadgeColors.
   static final TextStyle badge = _inter(12, FontWeight.w600);
 

@@ -79,7 +79,7 @@ class KartuAnggotaDepan extends StatelessWidget {
                   borderRadius: BorderRadius.circular(
                     AppSpacing.kartuAnggotaFotoRadius,
                   ),
-                  child: _Foto(url: fotoUrl),
+                  child: GambarFoto(fotoUrl: fotoUrl),
                 ),
               ),
               _teks(nama, AppSpacing.kartuAnggotaNamaAtas,
@@ -120,25 +120,6 @@ class KartuAnggotaBelakang extends StatelessWidget {
         color: AppColors.kartuBelakangBg,
         child: Image.asset(gambar, fit: BoxFit.cover),
       ),
-    );
-  }
-}
-
-/// Foto nasabah dari API; foto default web bila kosong atau gagal dimuat.
-class _Foto extends StatelessWidget {
-  const _Foto({required this.url});
-
-  final String? url;
-
-  @override
-  Widget build(BuildContext context) {
-    final bawaan = Image.asset(FotoProfil.fotoDefault, fit: BoxFit.cover);
-    final alamat = url;
-    if (alamat == null) return bawaan;
-    return Image.network(
-      alamat,
-      fit: BoxFit.cover,
-      errorBuilder: (_, __, ___) => bawaan,
     );
   }
 }

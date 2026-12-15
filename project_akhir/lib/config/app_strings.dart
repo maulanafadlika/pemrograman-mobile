@@ -135,6 +135,18 @@ abstract final class AppStrings {
       'Gagal mengunduh manual book. Coba lagi.';
   static const String pratinjauManualBook = 'Manual Book (PDF)';
 
+  // Ganti / hapus foto (C-02, Figma 11:1162; PRD 7.2)
+  static const String keteranganFoto = 'Format gambar · maksimal 2 MB';
+  static const String pilihDariGaleri = 'Pilih dari Galeri';
+  static const String galatFotoTerlaluBesar = 'Ukuran foto maksimal 2 MB';
+  static const String galatFotoBukanGambar = 'File harus berupa gambar';
+  static const String galatPilihFoto = 'Tidak dapat membuka galeri.';
+  static const String fotoDiperbarui = 'Foto profil berhasil diperbarui.';
+  static const String fotoDihapus = 'Foto profil berhasil dihapus.';
+  static const String hapusFotoKonfirmasi =
+      'Apakah Anda yakin ingin menghapus foto profil?';
+  static const String hapus = 'Hapus';
+
   // Jenis riwayat saldo dan status jadwal (badge, CLAUDE.md)
   static const String jenisPenimbangan = 'Penimbangan';
   static const String jenisKonversi = 'Konversi';

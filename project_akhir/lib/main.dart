@@ -28,6 +28,7 @@ import 'package:bank_sampah_nasabah/pages/login_page.dart';
 import 'package:bank_sampah_nasabah/pages/profil_page.dart';
 import 'package:bank_sampah_nasabah/pages/splash_page.dart';
 import 'package:bank_sampah_nasabah/state/auth_state.dart';
+import 'package:bank_sampah_nasabah/state/foto_profil_state.dart';
 import 'package:bank_sampah_nasabah/state/privasi_saldo_state.dart';
 import 'package:bank_sampah_nasabah/utils/format.dart';
 import 'package:flutter/material.dart';
@@ -91,6 +92,7 @@ class BankSampahApp extends StatelessWidget {
         Provider<ProfilRepository>.value(value: profilRepository),
         ChangeNotifierProvider(create: (_) => AuthState(authRepository)),
         ChangeNotifierProvider(create: (_) => PrivasiSaldoState()),
+        ChangeNotifierProvider(create: (_) => FotoProfilState()),
       ],
       child: MaterialApp(
         title: AppStrings.appName,

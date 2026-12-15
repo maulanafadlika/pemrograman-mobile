@@ -85,6 +85,14 @@ abstract final class AppSpacing {
   static const double pengaturanGap = 2;
   static const double ikonChevron = 20;
 
+  // Bottom sheet (Figma C-02 11:1164)
+  static const double radiusSheet = 24;
+  static const double sheetAtas = 12;
+  static const double sheetBawah = 28;
+  static const double sheetGap = 6;
+  static const double pegangSheetLebar = 40;
+  static const double pegangSheetTinggi = 4;
+
   // Badge (Figma 9:644)
   static const double badgeHorizontal = 10;
   static const double badgeVertikal = 3;
