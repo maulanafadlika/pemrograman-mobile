@@ -1,9 +1,7 @@
-import 'dart:typed_data';
-
 import 'package:bank_sampah_nasabah/data/profil_repository.dart';
 import 'package:bank_sampah_nasabah/models/json_parse.dart';
 import 'package:bank_sampah_nasabah/models/profil.dart';
-import 'package:pdf/widgets.dart' as pw;
+import 'package:flutter/services.dart';
 
 /// Data contoh Profil (mockup Figma S-10) selama API belum tersedia.
 class DummyProfilRepository implements ProfilRepository {
@@ -29,18 +27,14 @@ class DummyProfilRepository implements ProfilRepository {
     return Profil.fromJson(objekDari(contohJson['data']));
   }
 
-  /// PDF contoh satu halaman; manual book asli dari server.
+  /// Salinan manual book nasabah dari web (`Manual Book Bank Sampah -
+  /// Nasabah.pdf`). Setelah API ada, PDF diambil dari GET /manual-book.
+  static const String asetManualBook = 'assets/docs/manual-book-nasabah.pdf';
+
   @override
   Future<Uint8List> unduhManualBook() async {
     await Future<void>.delayed(jeda);
-    final dokumen = pw.Document()
-      ..addPage(
-        pw.Page(
-          build: (_) => pw.Center(
-            child: pw.Text('Manual Book Nasabah (contoh)'),
-          ),
-        ),
-      );
-    return dokumen.save();
+    final data = await rootBundle.load(asetManualBook);
+    return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
   }
 }

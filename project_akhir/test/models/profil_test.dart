@@ -28,4 +28,13 @@ void main() {
       'https://contoh.id/f.jpg',
     );
   });
+
+  test('dummy: manual book = PDF nasabah dari aset', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final isi =
+        await DummyProfilRepository(jeda: Duration.zero).unduhManualBook();
+    // Berkas PDF diawali "%PDF-".
+    expect(String.fromCharCodes(isi.take(5)), '%PDF-');
+    expect(isi.length, greaterThan(1000000));
+  });
 }
