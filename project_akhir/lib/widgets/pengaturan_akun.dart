@@ -1,3 +1,4 @@
+import 'package:bank_sampah_nasabah/config/app_routes.dart';
 import 'package:bank_sampah_nasabah/config/app_spacing.dart';
 import 'package:bank_sampah_nasabah/config/app_strings.dart';
 import 'package:bank_sampah_nasabah/pages/pratinjau_pdf_page.dart';
@@ -109,11 +110,11 @@ class PengaturanAkun extends StatelessWidget {
             ),
           ],
           const SizedBox(height: AppSpacing.pengaturanGap),
-          // Ganti Password (S-11) disambungkan di langkah 11c.
-          const MenuPengaturan(
+          MenuPengaturan(
             ikon: Icons.lock_outline_rounded,
             label: AppStrings.gantiPassword,
-            onTap: null,
+            onTap: () =>
+                Navigator.of(context).pushNamed(AppRoutes.gantiPassword),
           ),
           const SizedBox(height: AppSpacing.pengaturanGap),
           MenuPengaturan(

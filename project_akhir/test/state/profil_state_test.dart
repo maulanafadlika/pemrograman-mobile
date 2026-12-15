@@ -47,6 +47,13 @@ class _RepoPalsu implements ProfilRepository {
   Future<void> hapusFoto() async => dihapus++;
 
   @override
+  Future<void> gantiPassword({
+    required String passwordLama,
+    required String passwordBaru,
+    required String konfirmasi,
+  }) async {}
+
+  @override
   Future<Uint8List> unduhManualBook() async {
     if (gagal) throw _galat;
     return Uint8List.fromList([1, 2, 3]);

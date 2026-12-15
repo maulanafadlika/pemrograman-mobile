@@ -8,4 +8,5 @@ abstract final class AppRoutes {
   static const String pencairan = '/pencairan';
   static const String jadwal = '/jadwal';
   static const String profil = '/profil';
+  static const String gantiPassword = '/profil/password';
 }

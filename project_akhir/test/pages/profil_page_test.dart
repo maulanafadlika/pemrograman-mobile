@@ -1,11 +1,13 @@
 import 'dart:typed_data';
 
+import 'package:bank_sampah_nasabah/config/app_routes.dart';
 import 'package:bank_sampah_nasabah/config/app_strings.dart';
 import 'package:bank_sampah_nasabah/config/app_theme.dart';
 import 'package:bank_sampah_nasabah/data/dummy_profil_repository.dart';
 import 'package:bank_sampah_nasabah/data/profil_repository.dart';
 import 'package:bank_sampah_nasabah/models/json_parse.dart';
 import 'package:bank_sampah_nasabah/models/profil.dart';
+import 'package:bank_sampah_nasabah/pages/ganti_password_page.dart';
 import 'package:bank_sampah_nasabah/pages/profil_page.dart';
 import 'package:bank_sampah_nasabah/services/app_exception.dart';
 import 'package:bank_sampah_nasabah/services/pemilih_foto.dart';
@@ -36,6 +38,13 @@ class _RepoPalsu implements ProfilRepository {
 
   /// Gagal agar tidak menyentuh sistem berkas di test.
   @override
+  Future<void> gantiPassword({
+    required String passwordLama,
+    required String passwordBaru,
+    required String konfirmasi,
+  }) async {}
+
+  @override
   Future<Uint8List> unduhManualBook() async =>
       throw const AppException(JenisGalat.jaringan, 'Tidak ada koneksi.');
 }
@@ -50,7 +59,13 @@ Future<void> _buka(WidgetTester tester, ProfilRepository repo) async {
   await tester.pumpWidget(
     Provider<ProfilRepository>.value(
       value: repo,
-      child: MaterialApp(theme: AppTheme.light, home: const ProfilPage()),
+      child: MaterialApp(
+        theme: AppTheme.light,
+        home: const ProfilPage(),
+        routes: {
+          AppRoutes.gantiPassword: (_) => const GantiPasswordPage(),
+        },
+      ),
     ),
   );
   await tester.pumpAndSettle();
@@ -142,5 +157,14 @@ void main() {
 
     expect(find.text(AppStrings.fotoDihapus), findsOneWidget);
     expect(find.text(AppStrings.hapusFoto), findsNothing);
+  });
+
+  testWidgets('Ganti Password membuka layar S-11', (tester) async {
+    await _buka(tester, _RepoPalsu([_contoh]));
+
+    await tester.tap(find.text(AppStrings.gantiPassword));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.infoGantiPassword), findsOneWidget);
   });
 }

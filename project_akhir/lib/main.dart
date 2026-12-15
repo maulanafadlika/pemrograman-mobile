@@ -19,6 +19,7 @@ import 'package:bank_sampah_nasabah/data/pencairan_repository.dart';
 import 'package:bank_sampah_nasabah/data/penimbangan_repository.dart';
 import 'package:bank_sampah_nasabah/data/profil_repository.dart';
 import 'package:bank_sampah_nasabah/data/riwayat_repository.dart';
+import 'package:bank_sampah_nasabah/pages/ganti_password_page.dart';
 import 'package:bank_sampah_nasabah/pages/home_page.dart';
 import 'package:bank_sampah_nasabah/pages/jadwal_page.dart';
 import 'package:bank_sampah_nasabah/pages/konversi_page.dart';
@@ -109,6 +110,7 @@ class BankSampahApp extends StatelessWidget {
           AppRoutes.pencairan: (_) => const PencairanPage(),
           AppRoutes.jadwal: (_) => const JadwalPage(),
           AppRoutes.profil: (_) => const ProfilPage(),
+          AppRoutes.gantiPassword: (_) => const GantiPasswordPage(),
         },
       ),
     );

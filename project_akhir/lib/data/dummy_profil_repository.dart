@@ -1,6 +1,9 @@
+import 'package:bank_sampah_nasabah/config/app_strings.dart';
+import 'package:bank_sampah_nasabah/data/dummy_auth_repository.dart';
 import 'package:bank_sampah_nasabah/data/profil_repository.dart';
 import 'package:bank_sampah_nasabah/models/json_parse.dart';
 import 'package:bank_sampah_nasabah/models/profil.dart';
+import 'package:bank_sampah_nasabah/services/app_exception.dart';
 import 'package:bank_sampah_nasabah/services/pemilih_foto.dart';
 import 'package:flutter/services.dart';
 
@@ -9,6 +12,10 @@ class DummyProfilRepository implements ProfilRepository {
   DummyProfilRepository({this.jeda = const Duration(milliseconds: 600)});
 
   final Duration jeda;
+
+  /// Password "di server"; awalnya sama dengan akun contoh login. Login
+  /// contoh tetap memakai password awal.
+  String _password = DummyAuthRepository.password;
 
   /// Foto "di server" selama aplikasi berjalan (awalnya belum ada).
   String? _fotoUrl;
@@ -46,6 +53,23 @@ class DummyProfilRepository implements ProfilRepository {
   Future<void> hapusFoto() async {
     await Future<void>.delayed(jeda);
     _fotoUrl = null;
+  }
+
+  @override
+  Future<void> gantiPassword({
+    required String passwordLama,
+    required String passwordBaru,
+    required String konfirmasi,
+  }) async {
+    await Future<void>.delayed(jeda);
+    if (passwordLama != _password) {
+      throw const AppException(
+        JenisGalat.validasi,
+        AppStrings.galatPasswordLama,
+        galatField: {'password_lama': AppStrings.galatPasswordLama},
+      );
+    }
+    _password = passwordBaru;
   }
 
   /// Salinan manual book nasabah dari web (`Manual Book Bank Sampah -

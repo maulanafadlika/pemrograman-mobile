@@ -147,6 +147,22 @@ abstract final class AppStrings {
       'Apakah Anda yakin ingin menghapus foto profil?';
   static const String hapus = 'Hapus';
 
+  // Ganti password (S-11, Figma 11:1123; PRD 7.2)
+  static const String infoGantiPassword =
+      'Password baru minimal 5 karakter dan berlaku juga untuk login di web.';
+  static const String labelPasswordLama = 'Password Lama';
+  static const String labelPasswordBaru = 'Password Baru';
+  static const String labelKonfirmasiPassword = 'Konfirmasi Password Baru';
+  static const String placeholderPasswordLama = 'Masukkan password lama';
+  static const String placeholderPasswordBaru = 'Minimal 5 karakter';
+  static const String placeholderKonfirmasiPassword = 'Ulangi password baru';
+  static const String simpan = 'Simpan';
+  static const String galatPasswordLama = 'Password lama salah';
+  static const String galatMinimalPassword = 'Minimal 5 karakter';
+  static const String galatKonfirmasiPassword =
+      'Konfirmasi password tidak cocok';
+  static const String passwordDiubah = 'Password berhasil diubah';
+
   // Jenis riwayat saldo dan status jadwal (badge, CLAUDE.md)
   static const String jenisPenimbangan = 'Penimbangan';
   static const String jenisKonversi = 'Konversi';
