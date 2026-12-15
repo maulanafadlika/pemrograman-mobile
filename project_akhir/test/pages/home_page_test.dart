@@ -1,4 +1,5 @@
 import 'package:bank_sampah_nasabah/config/app_colors.dart';
+import 'package:bank_sampah_nasabah/config/app_config.dart';
 import 'package:bank_sampah_nasabah/config/app_strings.dart';
 import 'package:bank_sampah_nasabah/data/dummy_auth_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_beranda_repository.dart';
@@ -7,6 +8,7 @@ import 'package:bank_sampah_nasabah/data/dummy_riwayat_repository.dart';
 import 'package:bank_sampah_nasabah/main.dart';
 import 'package:bank_sampah_nasabah/widgets/main_bottom_nav.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Buka aplikasi dan login sampai layar utama.
@@ -111,13 +113,28 @@ void main() {
     expect(find.text(AppStrings.namaBankSampah), findsNothing);
   });
 
-  testWidgets('WhatsApp tanpa nomor admin → pesan belum diatur',
-      (tester) async {
+  testWidgets('tombol WhatsApp membuka chat ke nomor admin', (tester) async {
+    final dibuka = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/url_launcher'),
+      (panggilan) async {
+        dibuka.add((panggilan.arguments as Map)['url']);
+        return true;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('plugins.flutter.io/url_launcher'),
+        null,
+      ),
+    );
     await _masuk(tester);
 
     await tester.tap(find.byTooltip(AppStrings.hubungiAdminWhatsApp));
     await tester.pump();
-    expect(find.text(AppStrings.galatWhatsAppBelumDiatur), findsOneWidget);
+
+    expect(dibuka, ['https://wa.me/${AppConfig.nomorWhatsAppAdmin}']);
+    expect(find.byType(SnackBar), findsNothing);
   });
 
   testWidgets('foto profil → Profil; Keluar perlu konfirmasi lalu ke Login',
