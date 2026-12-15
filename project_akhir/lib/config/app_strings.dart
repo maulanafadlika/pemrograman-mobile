@@ -87,6 +87,12 @@ abstract final class AppStrings {
   static const String galatUnduhPdf = 'Gagal membuat PDF kartu. Coba lagi.';
   static const String pratinjauKartu = 'Kartu Anggota (PDF)';
 
+  // Konversi (S-04, Figma 11:784)
+  static const String riwayatKonversi = 'Riwayat Konversi';
+  static const String konversiKosong = 'Belum ada riwayat konversi.';
+  static const String konversiMenunggu =
+      'Ada pengajuan konversi yang menunggu persetujuan.';
+
   // Jenis riwayat saldo dan status jadwal (badge, CLAUDE.md)
   static const String jenisPenimbangan = 'Penimbangan';
   static const String jenisKonversi = 'Konversi';

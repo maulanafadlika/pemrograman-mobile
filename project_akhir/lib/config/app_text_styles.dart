@@ -103,6 +103,10 @@ abstract final class AppTextStyles {
   static final TextStyle jumlahData =
       _inter(13, FontWeight.w500, AppColors.textSecondary);
 
+  /// Pesan kotak peringatan: 13, w500, kuning tua.
+  static final TextStyle peringatan =
+      _inter(13, FontWeight.w500, AppColors.peringatanText);
+
   /// Badge: 12, w600. Warna dari BadgeColors.
   static final TextStyle badge = _inter(12, FontWeight.w600);
 

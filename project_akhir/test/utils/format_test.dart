@@ -49,6 +49,11 @@ void main() {
     });
   });
 
+  test('formatJam dengan zona WIB', () {
+    expect(formatJam(DateTime(2026, 10, 20, 10, 12)), '10.12 WIB');
+    expect(formatJam(DateTime(2026, 7, 2, 9, 5)), '09.05 WIB');
+  });
+
   test('formatBulanPendek untuk kotak tanggal jadwal', () {
     expect(formatBulanPendek(DateTime(2026, 11, 12)), 'Nov');
   });

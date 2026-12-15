@@ -6,10 +6,13 @@ import 'package:bank_sampah_nasabah/data/beranda_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_auth_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_beranda_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_kartu_repository.dart';
+import 'package:bank_sampah_nasabah/data/dummy_konversi_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_riwayat_repository.dart';
 import 'package:bank_sampah_nasabah/data/kartu_repository.dart';
+import 'package:bank_sampah_nasabah/data/konversi_repository.dart';
 import 'package:bank_sampah_nasabah/data/riwayat_repository.dart';
 import 'package:bank_sampah_nasabah/pages/home_page.dart';
+import 'package:bank_sampah_nasabah/pages/konversi_page.dart';
 import 'package:bank_sampah_nasabah/pages/login_page.dart';
 import 'package:bank_sampah_nasabah/pages/profil_page.dart';
 import 'package:bank_sampah_nasabah/pages/sementara_page.dart';
@@ -30,6 +33,7 @@ Future<void> main() async {
       berandaRepository: DummyBerandaRepository(),
       riwayatRepository: DummyRiwayatRepository(),
       kartuRepository: DummyKartuRepository(),
+      konversiRepository: DummyKonversiRepository(),
     ),
   );
 }
@@ -41,6 +45,7 @@ class BankSampahApp extends StatelessWidget {
     required this.berandaRepository,
     required this.riwayatRepository,
     required this.kartuRepository,
+    required this.konversiRepository,
   });
 
   /// Repository dummy sekarang; versi API nanti tanpa mengubah UI.
@@ -48,6 +53,7 @@ class BankSampahApp extends StatelessWidget {
   final BerandaRepository berandaRepository;
   final RiwayatRepository riwayatRepository;
   final KartuRepository kartuRepository;
+  final KonversiRepository konversiRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +62,7 @@ class BankSampahApp extends StatelessWidget {
         Provider<BerandaRepository>.value(value: berandaRepository),
         Provider<RiwayatRepository>.value(value: riwayatRepository),
         Provider<KartuRepository>.value(value: kartuRepository),
+        Provider<KonversiRepository>.value(value: konversiRepository),
         ChangeNotifierProvider(create: (_) => AuthState(authRepository)),
         ChangeNotifierProvider(create: (_) => PrivasiSaldoState()),
       ],
@@ -69,8 +76,7 @@ class BankSampahApp extends StatelessWidget {
           AppRoutes.login: (_) => const LoginPage(),
           AppRoutes.home: (_) => const HomePage(),
           // SEMENTARA: diganti layar aslinya di langkah masing-masing.
-          AppRoutes.konversi: (_) =>
-              const SementaraPage(judul: AppStrings.menuKonversi),
+          AppRoutes.konversi: (_) => const KonversiPage(),
           AppRoutes.transaksi: (_) =>
               const SementaraPage(judul: AppStrings.menuTransaksi),
           AppRoutes.pencairan: (_) =>

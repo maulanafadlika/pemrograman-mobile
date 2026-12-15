@@ -58,6 +58,12 @@ abstract final class AppSpacing {
   static const double itemPaddingVertikal = 14;
   static const double kotakTanggal = 56;
 
+  // Kotak info / peringatan (Figma 9:806)
+  static const double infoHorizontal = 14;
+  static const double infoVertikal = 12;
+  static const double infoGap = 10;
+  static const double ikonInfo = 20;
+
   // Badge (Figma 9:644)
   static const double badgeHorizontal = 10;
   static const double badgeVertikal = 3;
