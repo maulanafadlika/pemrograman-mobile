@@ -9,19 +9,19 @@ void main() {
   final dua = halamanContoh(halaman: 2, halamanTerakhir: 2, jumlah: 9);
 
   test('muat mengisi halaman pertama', () async {
-    final state = RiwayatState(RiwayatRepositoryPalsu([satu]));
+    final state = buatRiwayatState(RiwayatRepositoryPalsu([satu]));
 
     await state.muat();
 
     expect(state.daftar, hasLength(15));
-    expect(state.saldo, 543802);
+    expect(state.respons?.saldo, 543802);
     expect(state.total, 24);
     expect(state.adaBerikutnya, isTrue);
   });
 
   test('muatBerikutnya menambah halaman 2 lalu berhenti', () async {
     final repo = RiwayatRepositoryPalsu([satu, dua]);
-    final state = RiwayatState(repo);
+    final state = buatRiwayatState(repo);
 
     await state.muat();
     await state.muatBerikutnya();
@@ -34,7 +34,7 @@ void main() {
 
   test('galat halaman berikutnya: daftar tetap, bisa dicoba lagi', () async {
     final repo = RiwayatRepositoryPalsu([satu, galatJaringan, dua]);
-    final state = RiwayatState(repo);
+    final state = buatRiwayatState(repo);
 
     await state.muat();
     await state.muatBerikutnya();
@@ -49,7 +49,7 @@ void main() {
 
   test('muat ulang kembali ke halaman 1', () async {
     final repo = RiwayatRepositoryPalsu([satu, dua, satu]);
-    final state = RiwayatState(repo);
+    final state = buatRiwayatState(repo);
 
     await state.muat();
     await state.muatBerikutnya();
@@ -62,7 +62,7 @@ void main() {
 
   test('halaman berikutnya tidak dimuat ganda', () async {
     final repo = RiwayatRepositoryPalsu([satu, dua]);
-    final state = RiwayatState(repo);
+    final state = buatRiwayatState(repo);
 
     await state.muat();
     await Future.wait([state.muatBerikutnya(), state.muatBerikutnya()]);
@@ -71,7 +71,7 @@ void main() {
   });
 
   test('galat halaman pertama: daftar null dan galat terisi', () async {
-    final state = RiwayatState(RiwayatRepositoryPalsu([galatJaringan]));
+    final state = buatRiwayatState(RiwayatRepositoryPalsu([galatJaringan]));
 
     await state.muat();
 
