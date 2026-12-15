@@ -9,6 +9,7 @@ final NumberFormat _desimal = NumberFormat('#,##0.##', localeId);
 final DateFormat _tanggal = DateFormat('d MMM y', localeId);
 final DateFormat _tanggalJam = DateFormat('d MMM y, HH.mm', localeId);
 final DateFormat _tanggalPanjang = DateFormat('EEEE, d MMMM y', localeId);
+final DateFormat _bulanPendek = DateFormat('MMM', localeId);
 
 /// "Rp. 25.835"; nilai minus tetap ditampilkan apa adanya: "Rp. -5.000".
 String formatRupiah(int nominal) => 'Rp. ${_ribuan.format(nominal)}';
@@ -29,6 +30,9 @@ String formatTanggalJam(DateTime tanggal) => _tanggalJam.format(tanggal);
 /// Tanggal jadwal: "Senin, 9 November 2026".
 String formatTanggalPanjang(DateTime tanggal) =>
     _tanggalPanjang.format(tanggal);
+
+/// Bulan singkat di kotak tanggal jadwal: "Nov".
+String formatBulanPendek(DateTime tanggal) => _bulanPendek.format(tanggal);
 
 /// "2,5 kg"; angka bulat tanpa koma: "3 kg".
 String formatBerat(num berat, {String satuan = 'kg'}) =>

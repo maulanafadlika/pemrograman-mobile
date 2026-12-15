@@ -1,3 +1,4 @@
+import 'package:bank_sampah_nasabah/models/json_parse.dart';
 import 'package:flutter/foundation.dart';
 
 /// Nasabah yang sedang login (respons `user` dari POST /login).
@@ -8,8 +9,8 @@ class Nasabah {
   /// Null-safe: field yang hilang atau bertipe lain tidak membuat crash.
   factory Nasabah.fromJson(Map<String, dynamic> json) {
     return Nasabah(
-      nama: _teks(json['nama']),
-      idMember: _teks(json['id_member']),
+      nama: teksDari(json['nama']),
+      idMember: teksDari(json['id_member']),
     );
   }
 
@@ -28,5 +29,3 @@ class Nasabah {
   @override
   String toString() => 'Nasabah($nama, $idMember)';
 }
-
-String _teks(Object? nilai) => nilai?.toString() ?? '';

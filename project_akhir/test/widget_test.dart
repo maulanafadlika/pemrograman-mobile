@@ -1,5 +1,6 @@
 import 'package:bank_sampah_nasabah/config/app_strings.dart';
 import 'package:bank_sampah_nasabah/data/dummy_auth_repository.dart';
+import 'package:bank_sampah_nasabah/data/dummy_beranda_repository.dart';
 import 'package:bank_sampah_nasabah/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,7 +9,10 @@ void main() {
   testWidgets('Splash tampil lalu ke Login bila belum ada sesi',
       (WidgetTester tester) async {
     await tester.pumpWidget(
-      BankSampahApp(authRepository: DummyAuthRepository(jeda: Duration.zero)),
+      BankSampahApp(
+        authRepository: DummyAuthRepository(jeda: Duration.zero),
+        berandaRepository: DummyBerandaRepository(jeda: Duration.zero),
+      ),
     );
 
     expect(find.text(AppStrings.memuat), findsOneWidget);
@@ -23,7 +27,10 @@ void main() {
   testWidgets('login berhasil langsung ke layar utama',
       (WidgetTester tester) async {
     await tester.pumpWidget(
-      BankSampahApp(authRepository: DummyAuthRepository(jeda: Duration.zero)),
+      BankSampahApp(
+        authRepository: DummyAuthRepository(jeda: Duration.zero),
+        berandaRepository: DummyBerandaRepository(jeda: Duration.zero),
+      ),
     );
     await tester.pumpAndSettle();
 
@@ -38,7 +45,7 @@ void main() {
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
 
-    expect(find.text(DummyAuthRepository.nasabah.nama), findsOneWidget);
+    expect(find.text(DummyAuthRepository.nasabah.nama), findsWidgets);
     expect(find.text(AppStrings.tabRiwayat), findsOneWidget);
   });
 }

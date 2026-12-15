@@ -43,10 +43,17 @@ abstract final class AppColors {
     BoxShadow(color: shadowJauh, offset: Offset(0, 6), blurRadius: 7),
   ];
 
-  /// Gradien kartu saldo dan splash.
+  // Teks isian kartu anggota (warna template web)
+  static const Color teksKartuAnggota = Color(0xFF173361);
+
+  /// Bayangan kartu: 0 1 2 dan 0 1 3 (Figma Shadow/Card).
+  static const List<BoxShadow> shadowKartu = [
+    BoxShadow(color: Color(0x0A121726), offset: Offset(0, 1), blurRadius: 2),
+    BoxShadow(color: Color(0x0F121726), offset: Offset(0, 1), blurRadius: 3),
+  ];
+
+  /// Gradien kartu saldo, kiri ke kanan (Figma 32:1233).
   static const LinearGradient saldoGradient = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
     colors: [primaryDark, primary],
   );
 }

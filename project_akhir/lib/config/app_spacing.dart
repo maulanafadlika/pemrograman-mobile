@@ -46,4 +46,31 @@ abstract final class AppSpacing {
   static const double kotakIkonMenu = 36;
   static const double ikonMenu = 20;
   static const double ilustrasiFooter = 48;
+
+  // Beranda (Figma 10:577)
+  static const double sapaanGap = 2;
+  static const double kartuSaldoPadding = 18;
+  static const double kotakIkonFitur = 40;
+  static const double fiturGap = 10;
+  static const double panahFitur = 20;
+  static const double itemPaddingVertikal = 14;
+  static const double kotakTanggal = 56;
+
+  // Badge (Figma 9:644)
+  static const double badgeHorizontal = 10;
+  static const double badgeVertikal = 3;
+
+  // Kartu anggota depan: ukuran desain dan posisi isian di atas
+  // member_card_template.png (Figma 17:1066); diskalakan mengikuti lebar.
+  static const double kartuAnggotaLebar = 294;
+  static const double kartuAnggotaTinggi = 187;
+  static const double kartuAnggotaFotoKiri = 12;
+  static const double kartuAnggotaFotoAtas = 49;
+  static const double kartuAnggotaFotoLebar = 50;
+  static const double kartuAnggotaFotoTinggi = 75;
+  static const double kartuAnggotaFotoRadius = 6;
+  static const double kartuAnggotaTeksKiri = 91;
+  static const double kartuAnggotaNamaAtas = 61;
+  static const double kartuAnggotaIdAtas = 87;
+  static const double kartuAnggotaKategoriAtas = 106;
 }

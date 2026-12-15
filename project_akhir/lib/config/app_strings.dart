@@ -47,8 +47,42 @@ abstract final class AppStrings {
   static const String galatWhatsAppGagal = 'Tidak dapat membuka WhatsApp.';
 
   // Isi sementara (diganti saat layarnya dikerjakan)
-  static const String sapaan = 'Halo,';
   static const String sedangDikerjakan = 'Halaman ini sedang dikerjakan.';
+
+  // Beranda (S-03, Figma 10:577)
+  static const String sapaan = 'Halo,';
+  static const String saldoAnda = 'SALDO ANDA';
+  static const String saldoTersembunyi = 'Rp. •••••••';
+  static const String tampilkanSaldo = 'Tampilkan saldo';
+  static const String sembunyikanSaldo = 'Sembunyikan saldo';
+  static const String keteranganSaldo =
+      'Saldo dapat berubah sesuai transaksi yang dilakukan.';
+  static const String lihatRiwayat = 'Lihat riwayat ›';
+  static const String kartuNasabah = 'KARTU NASABAH';
+  static const String lihatProfilKartu = 'Lihat Profil & Kartu';
+  static const String fiturUtama = 'FITUR UTAMA';
+  static const String riwayatTerbaru = 'Riwayat Terbaru';
+  static const String jadwalPengangkutan = 'Jadwal Pengangkutan';
+  static const String lihatSemua = 'Lihat semua';
+  static const String riwayatKosong = 'Belum ada riwayat saldo.';
+  static const String jadwalKosong = 'Belum ada jadwal pengangkutan.';
+  static const String saldoBerjalan = 'Saldo';
+  static const String tanpaTanggal = '-';
+
+  // Jenis riwayat saldo dan status jadwal (badge, CLAUDE.md)
+  static const String jenisPenimbangan = 'Penimbangan';
+  static const String jenisKonversi = 'Konversi';
+  static const String jenisPencairan = 'Pencairan';
+  static const String jenisPenyesuaian = 'Penyesuaian';
+  static const String jenisJasaAngkut = 'Jasa Angkut';
+  static const String jenisBagiHasil = 'Bagi Hasil';
+  static const String jenisLainnya = 'Lainnya';
+  static const String jadwalHariIni = 'Hari Ini';
+  static const String jadwalAkanDatang = 'Akan Datang';
+  static const String jadwalSelesai = 'Selesai';
+
+  // Galat umum data
+  static const String galatMemuat = 'Gagal memuat data. Periksa koneksi Anda.';
 
   // Keluar (PRD 4.3: dialog konfirmasi)
   static const String keluarJudul = 'Keluar';

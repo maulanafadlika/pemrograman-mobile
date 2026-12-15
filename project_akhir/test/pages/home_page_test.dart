@@ -1,6 +1,7 @@
 import 'package:bank_sampah_nasabah/config/app_colors.dart';
 import 'package:bank_sampah_nasabah/config/app_strings.dart';
 import 'package:bank_sampah_nasabah/data/dummy_auth_repository.dart';
+import 'package:bank_sampah_nasabah/data/dummy_beranda_repository.dart';
 import 'package:bank_sampah_nasabah/main.dart';
 import 'package:bank_sampah_nasabah/widgets/main_bottom_nav.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +10,10 @@ import 'package:flutter_test/flutter_test.dart';
 /// Buka aplikasi dan login sampai layar utama.
 Future<void> _masuk(WidgetTester tester) async {
   await tester.pumpWidget(
-    BankSampahApp(authRepository: DummyAuthRepository(jeda: Duration.zero)),
+    BankSampahApp(
+      authRepository: DummyAuthRepository(jeda: Duration.zero),
+      berandaRepository: DummyBerandaRepository(jeda: Duration.zero),
+    ),
   );
   await tester.pumpAndSettle();
   await tester.enterText(
@@ -49,7 +53,7 @@ void main() {
     expect(find.text(AppStrings.tabRiwayat), findsOneWidget);
     expect(find.text(AppStrings.tabKartu), findsOneWidget);
     expect(find.byTooltip(AppStrings.hubungiAdminWhatsApp), findsOneWidget);
-    expect(find.text(DummyAuthRepository.nasabah.nama), findsOneWidget);
+    expect(find.text(DummyAuthRepository.nasabah.nama), findsWidgets);
   });
 
   testWidgets('bottom nav berpindah tab; tombol kembali ke Beranda dulu',
@@ -64,7 +68,7 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(_tabAktif(tester, AppStrings.tabBeranda), isTrue);
-    expect(find.text(DummyAuthRepository.nasabah.nama), findsOneWidget);
+    expect(find.text(DummyAuthRepository.nasabah.nama), findsWidgets);
   });
 
   testWidgets('drawer: isi sesuai desain, menu membuka halaman dengan ←',

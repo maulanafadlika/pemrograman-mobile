@@ -81,6 +81,47 @@ abstract final class AppTextStyles {
   static final TextStyle labelNavAktif =
       _inter(12, FontWeight.w600, AppColors.primary);
 
+  /// Kartu saldo: label 13 w500 dan keterangan 12 w400 hijau muda,
+  /// tautan 13 w600 putih.
+  static final TextStyle labelSaldo =
+      _inter(13, FontWeight.w500, AppColors.primary50);
+  static final TextStyle keteranganSaldo =
+      _inter(12, FontWeight.w400, AppColors.primary50);
+  static final TextStyle tautanSaldo =
+      _inter(13, FontWeight.w600, AppColors.onPrimary);
+
+  /// Judul seksi ("FITUR UTAMA", "Riwayat Terbaru"): 16, w700.
+  static final TextStyle judulSeksi = _inter(16, FontWeight.w700);
+
+  /// Label kartu fitur dan tanggal jadwal: 14, w600.
+  static final TextStyle isiTebal = _inter(14, FontWeight.w600);
+
+  /// Badge: 12, w600. Warna dari BadgeColors.
+  static final TextStyle badge = _inter(12, FontWeight.w600);
+
+  /// Jumlah riwayat: 15, w700. Warna masuk/keluar.
+  static final TextStyle jumlahRiwayat = _inter(15, FontWeight.w700);
+
+  /// Teks mini abu-abu: 12 w400 (tanggal), 12 w500 (saldo berjalan).
+  static final TextStyle teksMini =
+      _inter(12, FontWeight.w400, AppColors.textSecondary);
+  static final TextStyle teksMiniTebal =
+      _inter(12, FontWeight.w500, AppColors.textSecondary);
+
+  /// Kotak tanggal jadwal: angka 20 w700 hijau tua, bulan 12 w600 hijau.
+  static final TextStyle tanggalJadwal =
+      _inter(20, FontWeight.w700, AppColors.primaryDark);
+  static final TextStyle bulanJadwal =
+      _inter(12, FontWeight.w600, AppColors.primary);
+
+  /// Isian kartu anggota (ukuran desain 294 × 187, ikut diskalakan).
+  static final TextStyle kartuNama =
+      _inter(18, FontWeight.w800, AppColors.teksKartuAnggota);
+  static final TextStyle kartuIdMember =
+      _inter(12, FontWeight.w700, AppColors.teksKartuAnggota);
+  static final TextStyle kartuKategori =
+      _inter(16, FontWeight.w800, AppColors.teksKartuAnggota);
+
   /// Teks tombol: 15, w600. Warna mengikuti tema tombol.
   static final TextStyle tombol = GoogleFonts.inter(
     fontSize: 15,

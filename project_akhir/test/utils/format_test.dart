@@ -49,6 +49,10 @@ void main() {
     });
   });
 
+  test('formatBulanPendek untuk kotak tanggal jadwal', () {
+    expect(formatBulanPendek(DateTime(2026, 11, 12)), 'Nov');
+  });
+
   group('formatBerat', () {
     test('memakai koma desimal dan satuan kg', () {
       expect(formatBerat(2.5), '2,5 kg');

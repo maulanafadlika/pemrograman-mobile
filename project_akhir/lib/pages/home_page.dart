@@ -1,9 +1,9 @@
 import 'package:bank_sampah_nasabah/config/app_routes.dart';
-import 'package:bank_sampah_nasabah/config/app_spacing.dart';
 import 'package:bank_sampah_nasabah/config/app_strings.dart';
-import 'package:bank_sampah_nasabah/config/app_text_styles.dart';
+import 'package:bank_sampah_nasabah/data/beranda_repository.dart';
+import 'package:bank_sampah_nasabah/pages/beranda_tab.dart';
 import 'package:bank_sampah_nasabah/pages/sementara_page.dart';
-import 'package:bank_sampah_nasabah/state/auth_state.dart';
+import 'package:bank_sampah_nasabah/state/beranda_state.dart';
 import 'package:bank_sampah_nasabah/widgets/app_drawer.dart';
 import 'package:bank_sampah_nasabah/widgets/main_app_bar.dart';
 import 'package:bank_sampah_nasabah/widgets/main_bottom_nav.dart';
@@ -21,6 +21,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   static const int _tabBeranda = 0;
+  static const int _tabRiwayat = 1;
 
   int _tab = _tabBeranda;
 
@@ -28,6 +29,15 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    // Data Beranda dimuat sekali per sesi dan bertahan saat pindah tab.
+    return ChangeNotifierProvider(
+      create: (context) =>
+          BerandaState(context.read<BerandaRepository>())..muat(),
+      child: _kerangka(context),
+    );
+  }
+
+  Widget _kerangka(BuildContext context) {
     // Tombol kembali Android di tab Riwayat/Kartu → ke Beranda dulu.
     return PopScope(
       canPop: _tab == _tabBeranda,
@@ -44,34 +54,15 @@ class _HomePageState extends State<HomePage> {
         ),
         body: IndexedStack(
           index: _tab,
-          children: const [
-            _TabBeranda(),
-            KontenSementara(judul: AppStrings.tabRiwayat),
-            KontenSementara(judul: AppStrings.tabKartu),
+          children: [
+            BerandaTab(onLihatRiwayat: () => _pilihTab(_tabRiwayat)),
+            const KontenSementara(judul: AppStrings.tabRiwayat),
+            const KontenSementara(judul: AppStrings.tabKartu),
           ],
         ),
         bottomNavigationBar: MainBottomNav(indeks: _tab, onPilih: _pilihTab),
         floatingActionButton: const TombolWhatsApp(),
       ),
-    );
-  }
-}
-
-/// SEMENTARA: baru sapaan; isi Beranda (S-03) dibuat di langkah Beranda.
-class _TabBeranda extends StatelessWidget {
-  const _TabBeranda();
-
-  @override
-  Widget build(BuildContext context) {
-    final nama = context.select<AuthState, String>(
-      (auth) => auth.nasabah?.nama ?? '',
-    );
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      children: [
-        Text(AppStrings.sapaan, style: AppTextStyles.teksKecil),
-        Text(nama, style: AppTextStyles.judulHalaman),
-      ],
     );
   }
 }

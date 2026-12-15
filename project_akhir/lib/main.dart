@@ -2,7 +2,9 @@ import 'package:bank_sampah_nasabah/config/app_routes.dart';
 import 'package:bank_sampah_nasabah/config/app_strings.dart';
 import 'package:bank_sampah_nasabah/config/app_theme.dart';
 import 'package:bank_sampah_nasabah/data/auth_repository.dart';
+import 'package:bank_sampah_nasabah/data/beranda_repository.dart';
 import 'package:bank_sampah_nasabah/data/dummy_auth_repository.dart';
+import 'package:bank_sampah_nasabah/data/dummy_beranda_repository.dart';
 import 'package:bank_sampah_nasabah/pages/home_page.dart';
 import 'package:bank_sampah_nasabah/pages/login_page.dart';
 import 'package:bank_sampah_nasabah/pages/profil_page.dart';
@@ -17,19 +19,32 @@ import 'package:provider/provider.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting(localeId);
-  runApp(BankSampahApp(authRepository: DummyAuthRepository()));
+  runApp(
+    BankSampahApp(
+      authRepository: DummyAuthRepository(),
+      berandaRepository: DummyBerandaRepository(),
+    ),
+  );
 }
 
 class BankSampahApp extends StatelessWidget {
-  const BankSampahApp({super.key, required this.authRepository});
+  const BankSampahApp({
+    super.key,
+    required this.authRepository,
+    required this.berandaRepository,
+  });
 
-  /// DummyAuthRepository sekarang; ApiAuthRepository nanti.
+  /// Repository dummy sekarang; versi API nanti tanpa mengubah UI.
   final AuthRepository authRepository;
+  final BerandaRepository berandaRepository;
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => AuthState(authRepository),
+    return MultiProvider(
+      providers: [
+        Provider<BerandaRepository>.value(value: berandaRepository),
+        ChangeNotifierProvider(create: (_) => AuthState(authRepository)),
+      ],
       child: MaterialApp(
         title: AppStrings.appName,
         debugShowCheckedModeBanner: false,
